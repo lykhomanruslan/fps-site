@@ -1,0 +1,68 @@
+<div class="container-fluid">
+	<div class="row min-vh-100 bg-gray-dark">
+		<div class="col-md-5 col-lg-6 col-xl-4 px-lg-5 d-flex align-items-center">
+			<div class="w-100 py-5">
+
+				<div class="text-center">
+					<img src="/assets/images/keysq_main.png" alt="KEYLON.SQUAD" class="img-fluid mb-5">
+				</div>
+
+				<form class="text-center bfp-butt" method="post">
+					<h5>Регистрация нового пользователя</h5>
+
+					<div class="form-group">
+						<label for="register-email">Введите ваш Email</label>
+						<input id="register-email" type="email" name="register_email" required class="form-control">
+					</div>
+					<div class="form-group terms-conditions text-center">
+						<input id="register-agree" name="register_agree" type="checkbox" required value="1" class="checkbox-template">
+						<label for="register-agree">Я ознакомился и принимаю правила проекта.</label>
+
+						<input style="width: 100%;" id="register" type="submit" value="Регистрация" name="register_send" class="btn btn-primary">
+					</div>
+				</form>
+
+				<p class="no-margin-bottom">&copy; <?=SITE_NAME;?>, 2021-<?=date("Y")?></p>
+			</div>
+		</div>
+		<div class="col-12 col-md-7 col-lg-6 col-xl-8 d-none d-lg-block">
+			<div class="h-100 mr-n3"></div>
+		</div>
+		<style type="text/css">
+			.row {
+				margin-right: -14px;
+			}
+
+			.w-100 {
+				max-width: max-content;
+				margin: 0 auto;
+			}
+
+			.img-fluid {
+				margin-top: -2em;
+			}
+
+			.bfp-butt {
+				width: 92%;
+				margin: 0 auto;
+			}
+
+			.bfp-butt h5 {
+				color: #d2d2d2;
+				margin-bottom: 1.2em;
+			}
+
+			.d-none > div {
+				background-image: url(/assets/images/keysq_back_cb.jpg);
+				background-size: cover;
+				background-position: center;
+			}
+
+			@media (min-width: 768px){
+				.d-lg-block {
+					display: block!important;
+				}
+			}
+		</style>
+	</div>
+</div>

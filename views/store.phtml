@@ -1,0 +1,164 @@
+<section>
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-6 col-12">
+
+				<div class="block card">
+					<div class="block-header">
+						<strong>Внутриигровой магазин привилегий</strong> <i class="fas fa-shopping-cart right-icon"></i>
+					</div>
+					<form id="storeForm" class="bfp-butt" method="post" action="">
+						<select name="storeServer" id="storeServer" class="form-control mb-3 mb-3 icon-symbols">
+							<option value="-1" selected="" disabled="">- Загрузка списка серверов ... -</option>
+						</select>
+
+						<select name="storePrevilege" id="storePrevilege" class="form-control mb-3 mb-3 icon-symbols">
+							<option value="-1" selected="" disabled="">- Выберите привилегию -</option>
+							<!-- <option data-price="10" value="0">VIP  [ Сутки / 10 &#xf158; ]</option> -->
+							<!-- <option value="-2">&#xf4b9; Анонимное пожертвование</option> -->
+						</select>
+
+						<div id="buyPrevilegeFor">
+							<ul class="nav nav-pills bfp-radio">
+								<li class="nav-item">
+									<input id="radioForMe" type="radio" name="storePresent" value="0" class="radio-template" checked="">
+									<label for="radioForMe">
+										<a class="nav-link active"><i class="fas fa-crown"></i> Для себя</a>
+									</label>
+								</li>
+								<li class="nav-item">
+									<input id="radioForPresent" type="radio" name="storePresent" value="1" class="radio-template">
+									<label for="radioForPresent">
+										<a class="nav-link"><i class="fas fa-gift"></i> В подарок</a>
+									</label>
+								</li>
+							</ul>
+							
+							<input type="text" id="storePresentAccount" name="storePresentAccount" placeholder="Профиль Steam или любой тип SteamID получателя" class="form-control" style="display: none; font-weight: 600;">
+						</div>
+
+						<!-- <div class="text-center">
+							<input id="prOffer" name="accept_offer" type="checkbox" class="checkbox-template">
+							<label for="prOffer">Я согласен(на) с условиями <a href="https://dev.blackflash.ru/policy#offer" target="_blank">договора оферты</a></label>.
+						</div> -->
+
+						<input type="submit" id="storeSubmit" name="storeSubmit" value="Оплатить" class="btn btn-primary disabled" style="margin: 0; font-weight: 600 !important; font-family: 'Muli', 'Font Awesome 5 Free', 'Font Awesome 5 Brands', sans-serif;">
+					</form>
+				</div>
+
+				<!-- <div class="block card">
+					<div class="block-header">
+						<strong>Внимание</strong> <i class="fas fa-info right-icon"></i>
+					</div>
+
+					<div class="card-body">
+						<i class="fas fa-coins"></i> - 
+					</div>
+				</div> -->
+			
+				<div class="block card">
+					<div class="block-header">
+						<strong>Функции привилегии</strong> <i class="fas fa-box-open right-icon"></i>
+					</div>
+
+					<div class="table-responsive">
+						<table class="table table-border table-dark">
+							<tbody id="storeInfo">
+								<!-- <tr>
+									<th>Префикс в чате</th>
+									<td>[ADMIN] + Лист</td>
+								</tr>
+								<tr>
+									<th>Префикс в TABe</th>
+									<td>[ADMIN] + Лист</td>
+								</tr>
+								<tr>
+									<th>VIP - Статус</th>
+									<td>VIP</td>
+								</tr>
+								<tr>
+									<th>Забанить игрока</th>
+									<td><i class="fas fa-check-circle"></i></td>
+								</tr>
+								<tr>
+									<th>Кикнуть игрока</th>
+									<td><i class="fas fa-check-circle"></i></td>
+								</tr>
+								<tr>
+									<th>Отключить игроку чат/микрофон</th>
+									<td><i class="fas fa-check-circle"></i></td>
+								</tr>
+								<tr>
+									<th>Доп. скины (в VIP)</th>
+									<td>8 шт.</td>
+								</tr>
+								<tr>
+									<th>Имунитет</th>
+									<td>50</td>
+								</tr>
+								<tr>
+									<th>Паутинка ( bind c +hook )</th>
+									<td><i class="fas fa-check-circle"></i></td>
+								</tr>
+								<tr>
+									<th>Офлайн бан</th>
+									<td><i class="fas fa-check-circle"></i></td>
+								</tr>
+								<tr>
+									<th>Резервный слот</th>
+									<td><i class="fas fa-check-circle"></i></td>
+								</tr> -->
+								<tr>
+									<th class="text-center">Выберите привилегию, чтобы посмотреть ее возможности</th>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+				</div>
+			</div>
+			<div class="col-md-6 col-12">
+
+				<div class="block card">
+					<div class="block-header">
+						<strong>Лучшие меценаты проекта</strong> <i class="fas fa-hand-holding-usd right-icon"></i>
+					</div>
+
+					<div class="table-responsive">
+						<table class="table table-border table-dark text-center">
+							<thead>
+								<tr>
+									<th style="width: 15%;"><i class="fas fa-sort-numeric-down"></i></th>
+									<th style="width: 50%;"><i class="fas fa-user"></i> Игрок</th>
+									<th style="width: 35%;"><i class="fas fa-coins"></i> Сумма</th>
+								</tr>
+							</thead>
+							<tbody>
+								<?php
+									if ($data['TopDonaters']) {
+										foreach ($data['TopDonaters'] as $key => $user) {
+											echo '<tr>
+													<td>'. ($key + 1) .'</td>
+													<td><img data-player="'. $user['account_id'] .'" style="border-radius: 50%; width: 20px;"> <a target="_blank" href="/player/'. $user['account_id'] .'">'. $user['nickname'] .'</a></td>
+													<td><span class="color-text">'. $user['max_balance'] .'</span> <i class="fas fa-coins"></i></td>
+												</tr>';
+										}
+									}
+									else {
+										echo '<tr><td colspan="3">Нет игроков поддержавших проект</td></tr>';
+									}
+								?>
+							</tbody>
+						</table>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+</section>
+
+<script src="/assets/js/store.js"></script>
+<!-- data-player="account_id" -->
+<script src="/assets/js/players_avatar.js"></script>

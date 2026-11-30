@@ -1,0 +1,106 @@
+<section>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+				<div class="block card">
+					<div class="title" style="margin-bottom: 0;"><strong>Игроки с привилегиями</strong> <i class="fas fa-crown right-icon"></i></div>
+				</div>
+			</div>
+
+            <?php 
+                if($data['Servers']): 
+                    foreach($data['Servers'] as $key => $server){ 
+                        echo '<div class="col-12">
+                                <div class="block card server-block" data-server="'. $key .'">
+                                    <div><strong>'. $server['name'] .'</strong> <i class="fas fa-chevron-left"></i></div>
+                                </div>
+                            </div>';
+
+                        foreach($server['project_team'] as $player) {
+                            echo '<div class="col-md-6 col-xl-4">                       
+                                    <div class="card player-block server-id-'. $key .'" style="display: none;">
+                                        <div class="card-body">
+                                            <div class="media align-items-center">
+                                                <img class="avatar mr-3" '. ($player['avatar'] ? 'src="'. $player['avatar'] .'"' : 'data-player="'. $player['authid'] .'"') .'">
+                                                <div class="media-body overflow-hidden">
+                                                    <h5 class="card-text mb-0"><a href="/player/'. $player['authid'] .'">'. $player['user'] .'</a></h5>
+                                                    <p class="card-text text-uppercase font-weight-bold text-gray-dark">'. $player['privilege'] .'</p>
+                                                    <p class="card-text"><i class="fas fa-user-cog"></i> Команда проекта</p>
+                                                    <p class="card-text"><i class="fab fa-discord"></i> '. $player['skype'] .'</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>';
+                        }
+
+                        foreach($server['buy_admins'] as $player) {
+                            echo '<div class="col-md-6 col-xl-4">                       
+                                    <div class="card player-block server-id-'. $key .'" style="display: none;">
+                                        <div class="card-body">
+                                            <div class="media align-items-center">
+                                                <img class="avatar mr-3" '. ($player['avatar'] ? 'src="'. $player['avatar'] .'"' : 'data-player="'. $player['authid'] .'"') .'">
+                                                <div class="media-body overflow-hidden">
+                                                    <h5 class="card-text mb-0"><a href="/player/'. $player['authid'] .'">'. $player['user'] .'</a></h5>
+                                                    <p class="card-text text-uppercase font-weight-bold text-gray-dark">'. $player['privilege'] .'</p>
+                                                    <p class="card-text"><i class="fas fa-user-shield"></i> Покупной администратор</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>';
+                        }
+
+                        foreach($server['vip_players'] as $player) {
+                            echo '<div class="col-md-6 col-xl-4">                       
+                                    <div class="card player-block server-id-'. $key .'" style="display: none;">
+                                        <div class="card-body">
+                                            <div class="media align-items-center">
+                                                <img class="avatar mr-3" '. ($player['avatar'] ? 'src="'. $player['avatar'] .'"' : 'data-player="'. $player['account_id'] .'"') .'">
+                                                <div class="media-body overflow-hidden">
+                                                    <h5 class="card-text mb-0"><a href="/player/'. $player['account_id'] .'">'. $player['name'] .'</a></h5>
+                                                    <p class="card-text text-uppercase font-weight-bold text-gray-dark">'. $player['privilege'] .'</p>
+                                                    <p class="card-text">
+                                                        <i class="fas fa-user"></i>
+                                                        <i class="fas fa-crown" style="position: relative; font-size: 0.7em; margin-left: -8px; color: #2d3035; bottom: -3px;"></i>
+                                                        <i class="fas fa-crown" style="position: relative; font-size: 0.5em; margin-left: -16.8px; bottom: -1px;"></i> VIP-Игрок
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>';
+                        }
+                    }
+                endif;
+            ?>
+
+            <script type="text/javascript">
+                document.addEventListener("DOMContentLoaded", function(event) { 
+                    $(document).ready(function() {
+                        $('.server-block').click(function() {
+                            let thisObj = $(this);
+                            let playerBlocks = $('.server-id-' + thisObj.data('server'));
+                            
+                            $('.server-block').find('i.fas').addClass('fa-chevron-left').removeClass('fa-chevron-down');
+
+                            if (playerBlocks.is(':hidden')) {
+                                $('.player-block').hide();
+                                
+                                playerBlocks.show();
+                                thisObj.find('i.fas').addClass('fa-chevron-down').removeClass('fa-chevron-left');
+                            }
+                            else {
+                                playerBlocks.hide();
+                            }
+                        });
+                    });
+                });
+            </script>
+            
+        </div>
+    </div>
+</section>
+
+<!-- data-player="account_id" -->
+<script src="/assets/js/players_avatar.js"></script>

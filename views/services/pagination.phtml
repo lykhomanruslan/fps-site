@@ -1,0 +1,31 @@
+<?php
+
+    $view .= '<li class="paginate_button page-item '. ($current_page == 1 ? 'disabled' : '') .'">
+            <a href="'. str_replace($param_key .'='. $current_page, $param_key .'=1'. $scroll, $route) .'" class="page-link"><i class="fas fa-chevron-left" style="margin: 0 -2px;"></i><i class="fas fa-chevron-left" style="margin: 0 -2px;"></i></a>
+        </li>
+        <li class="paginate_button page-item '. ($current_page == 1 ? 'disabled' : '') .'">
+            <a href="'. str_replace($param_key .'='. $current_page, $param_key .'=' . ($current_page-1) . $scroll, $route) .'" class="page-link"><i class="fas fa-chevron-left" style="margin: 0 2px 0 -1px;"></i></a>
+        </li>';
+
+    $last_page = $current_page + 2;
+    for ($i = $current_page - 2; $i <= $last_page; $i++) {
+        if ($i < 1) {
+            $last_page++;
+            continue;
+        }
+
+        $view .= '<li class="paginate_button page-item ' . ($i == $current_page ? 'active' : '') . '">
+                <a href="'. str_replace($param_key .'='. $current_page, $param_key .'='. $i . $scroll, $route) .'" class="page-link">'. $i .'</a>
+            </li>';
+
+        if ($i == $total_pages) {
+            break;
+        }
+    }
+
+    $view .= '<li class="paginate_button page-item '. ($current_page >= $total_pages ? 'disabled' : '') .'">
+            <a href="'. str_replace($param_key .'='. $current_page, $param_key .'='. ($current_page+1) . $scroll, $route) .'" class="page-link"><i class="fas fa-chevron-right" style="margin: 0 -1px 0 2px;"></i></a>
+        </li>
+        <li class="paginate_button page-item '. ($current_page >= $total_pages ? 'disabled' : '') .'">
+            <a href="'. str_replace($param_key .'='. $current_page, $param_key .'='. $total_pages . $scroll, $route) .'" class="page-link"><i class="fas fa-chevron-right" style="margin: 0 -2px;"></i><i class="fas fa-chevron-right" style="margin: 0 -2px;"></i></a>
+        </li>';

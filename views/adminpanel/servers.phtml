@@ -1,0 +1,345 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item"><a href="/adminpanel">Админ-панель</a></li>
+			<li class="breadcrumb-item"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>RCON Консоль</strong> <i class="fas fa-terminal right-icon"></i>
+			</div>
+
+			<?php if (!empty($data['RconResult'])): ?>
+				<pre id="consoleBlock" class="dark-sroll"><?=$data['RconResult'];?></pre>
+			<?php endif; ?>
+
+			<form class="form-inline bfp-butt" action="" method="post" id="rconForm">
+				<div class="row">
+					<div class="col-md-5 form-group">
+						<select multiple class="custom-select dark-sroll servers-name" name="rconServer[]" id="rconServer" style="overflow: auto; background: unset;">
+							<?php
+								if ($data['RconServers']) {
+									foreach ($data['RconServers'] as $key => $server) {
+										$selected = '';
+										if (isset($_POST['rconServer'])) {
+											foreach ($_POST['rconServer'] as $selectServer) {
+												if ($key == $selectServer) {
+													$selected = 'selected';
+													break;
+												}
+											}
+										}
+
+										echo '<option value="'. $key .'" '. $selected .'>'. $server['ip'] .':'. $server['port'] .'</option>';
+									}
+								}
+							?>
+						</select>
+					</div>
+					<div class="col-md-7 form-group">
+						<div class="input-group">
+							<input type="text" class="form-control" name="rconCommand" id="rconCommand" placeholder="Введите команду" <?php if(isset($_POST['rconCommand']) && !empty($_POST['rconCommand'])) echo 'value="'. $_POST['rconCommand'] .'"'; ?> />
+							<?php if (isset($_POST['rconServer']) || isset($_POST['rconCommand'])): ?>
+								<div class="input-group-append">
+									<button type="button" class="btn btn-primary" style="padding: 6px 30px; border-bottom: 2px solid #fff;" onclick="document.location = '/adminpanel/servers';" data-toggle="tooltip" data-placement="top" title="Обновить">
+										<i class="fas fa-redo-alt"></i>
+									</button>
+								</div>
+							<?php endif; ?>
+							<button type="submit" class="btn btn-primary" name="rconSend" id="rconSend">Отправить</button>
+						</div>
+					</div>
+				</div>
+			</form>
+
+			<center>
+				<div class="fast-command-body">
+					<span data-fast-command="status"></span>
+					<span data-fast-command="stats"></span>
+					<span data-fast-command="version"></span>
+					<a class="fc-vhr">|</a>
+					<span data-fast-command="meta"></span>
+					<span data-fast-command="meta version"></span>
+					<span data-fast-command="meta list"></span>
+					<a class="fc-vhr">|</a>
+					<span data-fast-command="sm"></span>
+					<span data-fast-command="sm version"></span>
+					<span data-fast-command="sm plugins list"></span>
+					<span data-fast-command="sm exts list"></span>
+					<span data-fast-command="sm_who"></span>
+					<span data-fast-command="sm_reloadadmins"></span>
+				</div>
+			</center>
+
+			<style>
+				#consoleBlock {
+					margin: 0.5em 1em 1em;
+					padding: 1em;
+					/*border: 1px solid #26292E;*/
+					background: #26292E;
+					max-height: 500px;
+					border-color: #8a8d93;
+				}
+
+				#rconForm {
+					margin: 0;
+				}
+
+				#rconForm .row {
+					width: 100%;
+					margin: 0 0 1em;
+					padding: 0;
+				}
+
+				#rconForm .col-md-5 select {
+					margin: 0;
+					height: 100%;
+					width: 100%;
+				}
+
+				#rconForm .col-md-7 .input-group {
+					width: 100%;
+				}
+
+				.fast-command-body {
+					margin: 0 1em;
+					padding: .5em;
+					border: 1px solid #26292E;
+				}
+				.fast-command-body span {
+					margin: 0 .2em;
+				}
+				.fast-command-body .fc-vhr {
+					margin: 0 .4em;
+				}
+			</style>
+
+			<script type="text/javascript">
+				document.addEventListener("DOMContentLoaded", function(event) { 
+					$(document).ready(function() {
+						let commandObject = $('#rconCommand');
+
+						let fastCommands = $('.fast-command-body span');
+						fastCommands.css('cursor', 'pointer');
+						fastCommands.each(function() {
+							let fastCommand = $(this).data('fast-command');
+							$(this).append(fastCommand);
+						});
+
+						fastCommands.click(function() {
+							commandObject.attr('value', $(this).data('fast-command'));
+						});
+					});
+				});
+			</script>
+		</div>
+
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Список всех серверов</strong> <i class="fas fa-server right-icon"></i>
+			</div>
+
+			<div class="table-responsive">
+				<div class="buttons_bar" style="display: grid;">
+					<a class="btn btn-outline-secondary btn-default" data-toggle="modal" data-target="#addModal">
+						<i class="fas fa-plus"></i> Добавить
+					</a>
+				</div>
+
+				<div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Добавить сервер</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<form id="addServerForm" action="" method="post" class="bfp-butt">
+									<label for="addServerIP">IP/Домен сервера:</label>
+									<input type="text" class="form-control" name="addServerIP" id="addServerIP" placeholder="0.0.0.0">
+
+									<label for="addServerPort">Порт сервера:</label>
+									<input type="text" class="form-control" name="addServerPort" id="addServerPort" placeholder="27015">
+									
+									<label for="addServerRcon">RCON пароль:</label>
+									<input type="password" class="form-control" name="addServerRcon" id="addServerRcon" placeholder="Введите пароль">
+
+									<label for="addServerPriority">Приоритет отображения:</label>
+									<input type="text" class="form-control" name="addServerPriority" id="addServerPriority" placeholder="Чем меньше число, тем выше сервер в списке. Стандарт: 0">
+
+									<div class="text-center">
+										<input type="checkbox" name="addServerShow" id="addServerShow" class="checkbox-template">
+										<label for="addServerShow" style="cursor: pointer;">Отображать сервер, после добавления?</label>
+									</div>
+
+									<input type="submit" name="addServerSubmit" id="addServerSubmit" value="Добавить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Редактирование сервера</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<form id="editServerForm" action="" method="post" class="bfp-butt">
+									<input type="hidden" class="form-control" name="editServerID" id="editServerID">
+
+									<label for="editServerIP">IP/Домен сервера:</label>
+									<input type="text" class="form-control" name="editServerIP" id="editServerIP" placeholder="0.0.0.0">
+
+									<label for="editServerPort">Порт сервера:</label>
+									<input type="text" class="form-control" name="editServerPort" id="editServerPort" placeholder="27015">
+									
+									<label for="editServerRcon">RCON пароль:</label>
+									<input type="password" class="form-control" name="editServerRcon" id="editServerRcon" placeholder="Оставьте пустым, если не нужно изменять">
+
+									<label for="editServerPriority">Приоритет отображения:</label>
+									<input type="text" class="form-control" name="editServerPriority" id="editServerPriority" placeholder="Чем меньше число, тем выше сервер в списке. Стандарт: 0">
+
+									<div class="text-center">
+										<input type="checkbox" name="editServerShow" id="editServerShow" class="checkbox-template">
+										<label for="editServerShow" style="cursor: pointer;">Отображать сервер, после добавления?</label>
+									</div>
+
+									<input type="submit" name="editServerSubmit" id="editServerSubmit" value="Изменить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Удаление сервера</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body" id="deleteServerText">
+
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+
+								<form id="deleteServerForm" action="" method="post">
+									<input type="hidden" class="form-control" name="deleteServerID" id="deleteServerID">
+									<input type="submit" name="deleteServerSubmit" id="deleteServerSubmit" value="Удалить" class="btn btn-primary">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<script type="text/javascript">
+					document.addEventListener("DOMContentLoaded", function(event) { 
+						$(document).ready(function() {
+							var lastSelectID = -1;
+							$('table tr').click(function() {
+								var thisObj = $(this);
+								var id = thisObj.data('id');
+								if (lastSelectID != id) {
+									$('#editServerID').val(id);
+									$('#editServerIP').val(thisObj.data('ip'));
+									$('#editServerPort').val(thisObj.data('port'));
+									$('#editServerPriority').val(thisObj.data('priority'));
+									$('#editServerShow').prop('checked', thisObj.data('state'));
+
+									$('#deleteServerID').val(id);
+									var textCont = $('#deleteServerText');
+									textCont.children('span').remove();
+									textCont.append('<span>Вы уверены, что хотите удалить товар <b>#'+ id +'</b>?</span>');
+
+									lastSelectID = id;
+								}
+							});
+						});
+					});
+				</script>
+
+				<table class="table table-main-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 15%;">ID</th>
+							<th style="width: 15%;"><i class="fas fa-sort-numeric-down"></i> Приоретет</th>
+							<th style="width: 30%;"><i class="fas fa-ethernet"></i> IP:PORT</th>
+							<th style="width: 15%;"><i class="fas fa-charging-station"></i> Состояние</th>
+							<th style="width: 25%;"><i class="fas fa-directions"></i> Действие</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['Servers']) {
+								foreach ($data['Servers'] as $server) {
+									echo '<tr data-id="'. $server['sid'] .'" data-priority="'. $server['priority'] .'" data-ip="'. $server['ip'] .'" data-port="'. $server['port'] .'" data-state="'. $server['enabled'] .'">
+											<td>'. $server['sid'] .'</td>
+											<td>'. $server['priority'] .'</td>
+											<td>'. $server['ip'] .':'. $server['port'] .'</td>
+											<td>'. ($server['enabled'] ? 'Видимый' : 'Скрыт') .'</td>
+											<td>
+												<a href="#" style="margin-right: 0.2em;" data-toggle="modal" data-target="#editModal"><i class="fas fa-edit"></i></a>
+												<a href="#" data-toggle="modal" data-target="#deleteModal"><i class="fas fa-trash"></i></a>
+											</td>
+										</tr>';
+								}
+							}
+							else {
+								echo '<tr colspan="10"><td class="text-center">Нет серверов</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['Servers_Pagination']) { echo $data['Servers_Pagination']['View']; } ?>
+			</ul>
+		</div>
+
+	</div>
+</section>
+
+<section class="no-padding-top no-padding-bottom">
+	<div class="container-fluid">
+		<div class="row">
+
+			<div class="col-md-12 col-lg-12">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-archive"></i></div>
+						<strong>Всего серверов</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['ServersCountAll']?></div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<!-- servers-name -->
+<script src="/assets/js/servers_name.js"></script>

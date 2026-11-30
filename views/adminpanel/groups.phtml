@@ -1,0 +1,204 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item"><a href="/adminpanel">Админ-панель</a></li>
+			<li class="breadcrumb-item"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Серверные группы</strong> <i class="fas fa-layer-group right-icon"></i>
+			</div>
+
+			<div class="table-responsive">
+				<div class="buttons_bar">
+					<a class="btn btn-outline-secondary btn-default" data-toggle="modal" data-target="#addModal" style="width: 100%;">
+						<i class="fas fa-plus"></i> Добавить
+					</a>
+				</div>
+
+				<div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+					<div class="modal-dialog modal-lg" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Добавить серверную группу</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<form id="addServerGroup" action="" method="post" class="bfp-butt">
+									<label for="addServerGroupName">Название группы:</label>
+									<input type="text" class="form-control" name="addServerGroupName" id="addServerGroupName" placeholder="Simple Server Admin">
+
+									<label for="addServerGroupImmunity">Иммунитет группы:</label>
+									<input type="text" class="form-control" name="addServerGroupImmunity" id="addServerGroupImmunity" placeholder="0 - 100">
+
+									<label for="addServerGroupFlags">Выберите сервер:</label>
+									<select multiple class="form-control dark-sroll" name="addServerGroupFlags[]" id="addServerGroupFlags" style="overflow: auto; background: unset; height: 300px;">
+										<?php
+											foreach ($data['Flags'] as $key => $flag) {
+												echo '<option style="margin: 0.2em 0;" value="'. $key .'">'. $key .' ( '. $flag['name'] .' ) - '. $flag['desc'] .'</option>';
+											}
+										?>
+									</select>
+
+									<input type="submit" name="addServerGroupSubmit" id="addServerGroupSubmit" value="Добавить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+					<div class="modal-dialog modal-lg" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Редактирование серверную группу</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<form id="editServerGroup" action="" method="post" class="bfp-butt">
+									<input type="hidden" class="form-control" name="editServerGroupID" id="editServerGroupID">
+
+									<label for="editServerGroupName">Название группы:</label>
+									<input type="text" class="form-control" name="editServerGroupName" id="editServerGroupName">
+
+									<label for="editServerGroupImmunity">Иммунитет группы:</label>
+									<input type="text" class="form-control" name="editServerGroupImmunity" id="editServerGroupImmunity">
+
+									<label for="editServerGroupFlags">Выберите сервер:</label>
+									<select multiple class="form-control dark-sroll" name="editServerGroupFlags[]" id="editServerGroupFlags" style="overflow: auto; background: unset; height: 300px;">
+										<?php
+											foreach ($data['Flags'] as $key => $flag) {
+												echo '<option style="margin: 0.2em 0;" value="'. $key .'">'. $key .' ( '. $flag['name'] .' ) - '. $flag['desc'] .'</option>';
+											}
+										?>
+									</select>
+
+									<input type="submit" name="editServerGroupSubmit" id="editServerGroupSubmit" value="Изменить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Удаление серверной группы</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body" id="deleteServerGroupText">
+
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+
+								<form id="deleteServerGroup" action="" method="post">
+									<input type="hidden" class="form-control" name="deleteServerGroupID" id="deleteServerGroupID">
+									<input type="submit" name="deleteServerGroupSubmit" id="deleteServerGroupSubmit" value="Удалить" class="btn btn-primary">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<script type="text/javascript">
+					document.addEventListener("DOMContentLoaded", function(event) { 
+						$(document).ready(function() {
+							var lastSelectID = -1;
+							$('table tr').click(function() {
+								var thisObj = $(this);
+								var id = thisObj.data('id');
+								if (lastSelectID != id) {
+									$('#editServerGroupID').val(id);
+									$('#editServerGroupName').val(thisObj.data('name'));
+									$('#editServerGroupImmunity').val(thisObj.data('immunity'));
+
+									$('#editServerGroupFlags option').prop('selected', false);
+									let flags = thisObj.data('flags');
+									for (var i = 0; i < flags.length; i++) {
+										$('#editServerGroupFlags option[value="' + flags[i] + '"]').prop('selected', true);
+									}
+
+									$('#deleteServerGroupID').val(id);
+									var textCont = $('#deleteServerGroupText');
+									textCont.children('span').remove();
+									textCont.append('<span>Вы уверены, что хотите удалить серверную группу #'+ id +'?</span>');
+
+									lastSelectID = id;
+								}
+							});
+						});
+					});
+				</script>
+
+				<table class="table table-main-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 15%;"><i class="fas fa-fingerprint"></i> ID</th>
+							<th style="width: 35%;"><i class="fas fa-signature"></i> Название группы</th>
+							<th style="width: 25%;"><i class="fas fa-sort-numeric-down"></i> Иммунитет</th>
+							<th style="width: 25%;"><i class="fas fa-directions"></i> Действие</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['ServersGroups']) {
+								foreach ($data['ServersGroups'] as $serverGroup) {
+									echo '<tr data-id="'. $serverGroup['id'] .'" data-name="'. $serverGroup['name'] .'" data-immunity="'. $serverGroup['immunity'] .'" data-flags="'. $serverGroup['flags'] .'">
+											<td>'. $serverGroup['id'] .'</td>
+											<td>'. $serverGroup['name'] .'</td>
+											<td>'. $serverGroup['immunity'] .'</td>
+											<td>
+												<a href="#" style="margin-right: 0.2em;" data-toggle="modal" data-target="#editModal"><i class="fas fa-edit"></i></a>
+												<a href="#" data-toggle="modal" data-target="#deleteModal"><i class="fas fa-trash"></i></a>
+											</td>
+										</tr>';
+								}
+							}
+							else {
+								echo '<tr><td class="text-center" colspan="4">Нет серверых групп</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['ServersGroups_Pagination']) { echo $data['ServersGroups_Pagination']['View']; } ?>
+			</ul>
+		</div>
+
+	</div>
+</section>
+
+<section class="no-padding-top no-padding-bottom">
+	<div class="container-fluid">
+		<div class="row">
+
+			<div class="col-md-12 col-lg-12">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-archive"></i></div>
+						<strong>Всего серверых групп</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['ServersGroupsCount']?></div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>

@@ -1,0 +1,256 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item"><a href="/adminpanel">Админ-панель</a></li>
+			<li class="breadcrumb-item"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Список всех товаров</strong> <i class="fas fa-shopping-cart right-icon"></i>
+			</div>
+			<div class="table-responsive" id="players_stats">
+				<div class="buttons_bar">
+					<select class="form-control bfp-select servers-name" onchange="window.location.href = '/adminpanel/products/?server=' + this.value" style="float: none;">
+						<?php
+							foreach ($data['Servers'] as $key => $server) {
+								echo '<option value="'. $key .'" '. ($data['SelectServer'] != $key ? null : 'selected') .'>'. $server['name'] .'</option>';
+							}
+						?>
+					</select>
+
+					<a class="btn btn-outline-secondary btn-default" style="float: right; width: auto;" data-toggle="modal" data-target="#addModal">
+						<i class="fas fa-plus"></i> Добавить
+					</a>
+				</div>
+
+				<div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Добавить новый продукт</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<form id="addProductForm" action="" method="post" class="bfp-butt">
+									<label for="addProductSelectServer">Выберите сервер:</label>
+									<select multiple class="form-control dark-sroll servers-name" name="addProductSelectServer[]" id="addProductSelectServer" style="overflow: auto; background: unset;">
+										<?php
+											foreach ($data['Servers'] as $key => $server) {
+												echo '<option value="'. $key .'" '. ($data['SelectServer'] != $key ? null : 'selected') .'>'. $server['name'] .'</option>';
+											}
+										?>
+									</select>
+
+									<label for="addProductName">Название продукта:</label>
+									<input type="text" class="form-control" name="addProductName" id="addProductName" placeholder="SUPER VIP">
+
+									<label for="addProductType">Тип продукта:</label>
+									<input type="text" class="form-control" name="addProductType" id="addProductType" placeholder="vip/admin/shop">
+									
+									<label for="addProductData">Данные продукта:</label>
+									<input type="text" class="form-control" name="addProductData" id="addProductData" placeholder="vip_group, admin_group, shop coin count">
+
+									<label for="addProductExpires">Срок действия ( Перевод дней в <a href="#" class="date-converter" data-coef="86400">сек.</a> | <a href="#" class="date-converter" data-coef="1440">мин.</a> ):</label>
+									<input type="text" class="form-control time-val" name="addProductExpires" id="addProductExpires" placeholder="2592000">
+
+									<label for="addProductSumm">Стоимость:</label>
+									<input type="text" class="form-control" name="addProductSumm" id="addProductSumm" placeholder="200">
+
+									<label for="addProductDesc">Описание:</label>
+									<textarea name="addProductDesc" id="addProductDesc" class="dark-sroll" style="width: 100%; height: 300px; resize: auto;"></textarea>
+
+									<input type="submit" name="addProductSubmit" id="addProductSubmit" value="Добавить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Редактирование продукта</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<form id="editProductForm" action="" method="post" class="bfp-butt">
+									<input type="hidden" class="form-control" name="editProductID" id="editProductID">
+
+									<label for="editProductName">Название продукта:</label>
+									<input type="text" class="form-control" name="editProductName" id="editProductName" placeholder="SUPER VIP">
+
+									<label for="editProductType">Тип продукта:</label>
+									<input type="text" class="form-control" name="editProductType" id="editProductType" placeholder="vip/admin/shop">
+									
+									<label for="editProductData">Данные продукта:</label>
+									<input type="text" class="form-control" name="editProductData" id="editProductData" placeholder="vip_group, admin_group, shop coin count">
+
+									<label for="editProductExpires">Срок действия ( Перевод дней в <a href="#" class="date-converter" data-coef="86400">сек.</a> | <a href="#" class="date-converter" data-coef="1440">мин.</a> ):</label>
+									<input type="text" class="form-control" name="editProductExpires" id="editProductExpires" placeholder="2592000">
+
+									<label for="editProductSumm">Стоимость:</label>
+									<input type="text" class="form-control" name="editProductSumm" id="editProductSumm" placeholder="200">
+
+									<label for="editProductDesc">Описание:</label>
+									<textarea name="editProductDesc" id="editProductDesc" class="dark-sroll" style="width: 100%; height: 300px; resize: auto;"></textarea>
+
+									<input type="submit" name="editProductSubmit" id="editProductSubmit" value="Изменить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Удаление продукта</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body" id="deleteProductText">
+
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+
+								<form id="deleteProductForm" action="" method="post">
+									<input type="hidden" class="form-control" name="deleteProductID" id="deleteProductID">
+									<input type="submit" name="deleteProductSubmit" id="deleteProductSubmit" value="Удалить" class="btn btn-primary">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<script type="text/javascript">
+					document.addEventListener("DOMContentLoaded", function(event) { 
+						$(document).ready(function() {
+							var lastSelectID = -1;
+							$('table tr').click(function() {
+								var thisObj = $(this);
+								var id = thisObj.data('id');
+								if (lastSelectID != id) {
+									$('#editProductID').val(id);
+									$('#editProductName').val(thisObj.data('name'));
+									$('#editProductType').val(thisObj.data('type'));
+									$('#editProductData').val(thisObj.data('data'));
+									$('#editProductExpires').val(thisObj.data('expires'));
+									$('#editProductSumm').val(thisObj.data('summ'));
+									$('#editProductDesc').val(thisObj.data('description'));
+
+									$('#deleteProductID').val(id);
+									var textCont = $('#deleteProductText');
+									textCont.children('span').remove();
+									textCont.append('<span>Вы уверены, что хотите удалить товар <b>#'+ id +'</b>?</span>');
+
+									lastSelectID = id;
+								}
+							});
+
+							$('.daysToSec').click(function() {
+								datToAny($(this), 86400);
+							});
+
+							$('.daysToMin').click(function() {
+								datToAny($(this), 1440);
+							});
+
+							function datToAny(obj, coef) {
+								var input = obj.parent('label').next('input');
+								var value = input.val();
+								input.val(value * coef);
+							}
+						});
+					});
+				</script>
+
+				<table class="table table-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 4%;"><i class="fas fa-sort-numeric-down-alt"></i></th>
+							<th style="width: 24%;"><i class="fas fa-file-signature"></i> Название</th>
+							<th style="width: 12%;"><i class="fas fa-external-link-alt"></i> Тип</th>
+							<th style="width: 20%;"><i class="fas fa-database"></i> Данные</th>
+							<th style="width: 12%;"><i class="fas fa-stopwatch"></i> Истекает</th>
+							<th style="width: 14%;"><i class="fas fa-coins"></i> Стоимость</th>
+							<th style="width: 14%;"><i class="fas fa-directions"></i> Действие</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['Products']) {
+								foreach ($data['Products'] as $product) {
+									echo '<tr data-id="'. $product['id'] .'" data-name="'. $product['name'] .'" data-type="'. $product['type'] .'" data-data="'. $product['data'] .'" data-expires="'. $product['expires'] .'" data-summ="'. $product['summ'] .'" data-description="'. $product['description'] .'">
+											<td>'. $product['id'] .'</td>
+											<td>'. $product['name'] .'</td>
+											<td>'. $product['type'] .'</td>
+											<td>'. $product['data'] .'</td>
+											<td>'. $product['expires'] .'</td>
+											<td>'. $product['summ'] .'</td>
+											<td>
+												<a href="#" style="margin-right: 0.2em;" data-toggle="modal" data-target="#editModal"><i class="fas fa-edit"></i></a>
+												<a href="#" data-toggle="modal" data-target="#deleteModal"><i class="fas fa-trash"></i></a>
+											</td>
+										</tr>';
+								}
+							}
+							else {
+								echo '<tr><td colspan="7" class="text-center">Нет товаров</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['Products_Pagination']) { echo $data['Products_Pagination']['View']; } ?>
+			</ul>
+		</div>
+
+	</div>
+</section>
+
+<section class="no-padding-top no-padding-bottom">
+	<div class="container-fluid">
+		<div class="row">
+
+			<div class="col-md-12 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-boxes"></i></div>
+						<strong>Всего товаров</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['ProductsCountAll'];?></div>
+				</div>
+			</div>
+			<div class="col-md-12 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-box-open"></i></div>
+						<strong>Всего товаров для сервера</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['ProductsCountForServe'];?></div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<!-- servers-name -->
+<script src="/assets/js/servers_name.js"></script>

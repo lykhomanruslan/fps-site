@@ -1,0 +1,175 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item active"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card megamenu">
+			<div class="row megamenu-buttons text-center">
+				<?php if ($data['UserData']['Flags']['ban'] || $data['UserData']['Flags']['mute']): ?>
+					<div class="col-lg-4">
+						<a href="/adminpanel/blocks" class="d-block megamenu-button-link">
+							<i class="fas fa-user-lock"></i> <strong>Управление блокировками</strong>
+						</a>
+					</div>
+				<?php 
+					endif; 
+					if ($data['UserData']['Flags']['general']):
+				?>
+					<div class="col-lg-4">
+						<a href="/adminpanel/online-players" class="d-block megamenu-button-link">
+						<i class="fas fa-plug"></i> <strong>Игроки онлайн</strong>
+						</a>
+					</div>
+					<div class="col-lg-4">
+						<a href="/adminpanel/base" class="d-block megamenu-button-link">
+							<i class="fab fa-steam-symbol"></i> <strong>База подключений игроков</strong>
+						</a>
+					</div>
+				<?php 
+					endif; 
+					if ($data['UserData']['Flags']['full']):
+				?>
+					<div class="col-lg-4">
+						<a href="/adminpanel/users" class="d-block megamenu-button-link">
+							<i class="fas fa-users"></i> <strong>Пользователи сайта</strong>
+						</a>
+					</div>
+					<div class="col-lg-4">
+						<a href="/adminpanel/vips" class="d-block megamenu-button-link">
+							<i class="fas fa-crown"></i> <strong>Управление VIP-игроками</strong>
+						</a>
+					</div>
+					<div class="col-lg-4">
+						<a href="/adminpanel/admins" class="d-block megamenu-button-link">
+							<i class="fas fa-user-shield"></i> <strong>Управление админами</strong>
+						</a>
+					</div>
+					<div class="col-lg-4">
+						<a href="/adminpanel/servers" class="d-block megamenu-button-link">
+							<i class="fas fa-server"></i> <strong>Управление серверами</strong>
+						</a>
+					</div>
+					<div class="col-lg-4">
+						<a href="/adminpanel/groups" class="d-block megamenu-button-link">
+							<i class="fas fa-layer-group"></i> <strong>Управление группами</strong>
+						</a>
+					</div>
+					<div class="col-lg-4">
+						<a href="/adminpanel/fps" class="d-block megamenu-button-link">
+							<i class="fas fa-list-ol"></i> <strong>Управление игровой статистикой</strong>
+						</a>
+					</div>
+					<div class="col-lg-4">
+						<a href="/adminpanel/products" class="d-block megamenu-button-link">
+							<i class="fas fa-shopping-cart"></i> <strong>Управление товарами</strong>
+						</a>
+					</div>
+					<div class="col-lg-4">
+						<a href="/adminpanel/balance" class="d-block megamenu-button-link">
+							<i class="fas fa-wallet"></i> <strong>Управление балансом</strong>
+						</a>
+					</div>
+					<div class="col-lg-4">
+						<a href="/adminpanel/stats" class="d-block megamenu-button-link">
+							<i class="fas fa-chart-pie"></i> <strong>Статистика</strong>
+						</a>
+					</div>
+					<div class="col-lg-4">
+						<a href="/adminpanel/sys-logs" class="d-block megamenu-button-link">
+							<i class="fas fa-book-medical"></i> <strong>Системные логи</strong>
+						</a>
+					</div>
+				<?php endif; ?>
+			</div>
+		</div>
+
+	<!-- <div class="block card">
+		<div class="row">
+			<div class="col-md-6">
+				<div class="card text-center">
+					<div class="card-header">
+						<ul class="nav nav-tabs card-header-tabs">
+							<li class="nav-item"><a href="#" class="nav-link active">Active</a></li>
+							<li class="nav-item"><a href="#" class="nav-link">Link</a></li>
+							<li class="nav-item"><a href="#" class="nav-link disabled">Disabled</a></li>
+						</ul>
+					</div>
+					<div class="card-body">
+						<h5 class="card-title">Special title treatment</h5>
+						<p class="card-text">With supporting text below as a natural lead-in to additional content.</p><a href="#" class="btn btn-primary">Go somewhere</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div> -->
+
+	</div>
+</section>
+
+<!-- <section class="no-padding-top no-padding-bottom">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-md-12 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-users"></i></div>
+						<strong>Всего игроков</strong>
+					</div>
+					<div class="number dashtext-3">135 773</div>
+				</div>
+			</div>
+			<div class="col-md-12 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-chart-area"></i></div>
+						<strong>Всего за 24 часа</strong>
+					</div>
+					<div class="number dashtext-3">1 671</div>
+				</div>
+			</div>
+			<div class="col-md-12 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-ban"></i></div>
+						<strong>Всего банов</strong>
+					</div>
+					<div class="number dashtext-3">5164</div>
+				</div>
+			</div>
+			<div class="col-md-12 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-microphone-alt-slash"></i></div>
+						<strong>Всего мутов</strong>
+					</div>
+					<div class="number dashtext-3">13685</div>
+				</div>
+			</div>
+			<div class="col-md-12 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-user-shield"></i></div>
+						<strong>Всего админов</strong>
+					</div>
+					<div class="number dashtext-3">59</div>
+				</div>
+			</div>
+			<div class="col-md-12 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-server"></i></div>
+						<strong>Всего серверов</strong>
+					</div>
+					<div class="number dashtext-3">8</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section> -->

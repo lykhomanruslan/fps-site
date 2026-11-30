@@ -1,0 +1,351 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item"><a href="/adminpanel">Админ-панель</a></li>
+			<li class="breadcrumb-item"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Изменить баланс пользователю</strong> <i class="fas fa-donate right-icon"></i>
+			</div>
+			<form id="BalanceUserForm" class="form-inline bfp-butt" method="post" action="">
+				<div class="row">
+					<div class="col-md-3 form-group">
+						<input type="text" name="BalanceUserData" placeholder="Любой вид SteamID или ссылку на профиль Steam" class="form-control" required <?=isset($_GET['account_id']) ? 'value="'. (int) $_GET['account_id'] .'"' : ''?>>
+					</div>
+					<div class="col-md-3 form-group">
+						<input type="text" name="BalanceAddSumm" placeholder="Сумма пополнения KEYCOIN" class="form-control" required <?=isset($_GET['summ']) ? 'value="'. (int) $_GET['summ'] .'"' : ''?>>
+					</div>
+					<div class="col-md-3 form-group">
+						<div style="padding: 9.6px 10px; background: #26292E;  width: 100%;">
+							<input type="checkbox" name="BalanceAddToHist" id="addToHist" class="checkbox-template" style="margin: auto;">
+							<label for="addToHist" style="cursor: pointer; display: inline-block;">Записать в топ баланс?</label>
+						</div>
+					</div>
+					<div class="col-md-3 form-group">
+						<button type="submit" name="BalanceSubmit" class="btn btn-primary" style="padding: 6px 0; margin: auto 0;  width: 100%;">Пополнить</button>
+					</div>
+				</div>
+			</form>
+			<style>
+				#BalanceUserForm .row {
+					width: 100%;
+					margin: 0;
+					padding: 0;
+				}
+
+				#BalanceUserForm .col-md-3 {
+					padding: 0 10px;
+				}
+
+				#BalanceUserForm .col-md-3 input[type=text] {
+					padding: 8px 12px; margin: auto 0; width: 100%;
+				}
+			</style>
+		</div>
+
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Промокоды</strong> <i class="fas fa-tags right-icon"></i>
+			</div>
+
+			<div class="buttons_bar" style="display: grid;">
+				<a class="btn btn-outline-secondary btn-default" data-toggle="modal" data-target="#addModal">
+					<i class="fas fa-plus"></i> Добавить
+				</a>
+			</div>
+
+			<div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+							<strong class="modal-title">Добавить промокод</strong>
+							<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+								<span aria-hidden="true">×</span>
+							</button>
+						</div>
+						<div class="modal-body">
+							<form id="addPromoForm" action="" method="post" class="bfp-butt">
+								<label for="addPromoCode">Промокод:</label>
+								<input type="text" class="form-control" name="addPromoCode" id="addPromoCode">
+
+								<label for="addPromoDiscount">Скидка:</label>
+								<input type="number" min="1" max="100" class="form-control" name="addPromoDiscount" id="addPromoDiscount">
+
+								<label for="addPromoLimit">Лимит ( Макс. кол-во использований. 0 - Неограничено ):</label>
+								<input type="number" min="0" class="form-control" name="addPromoLimit" id="addPromoLimit" value="0">
+
+								<label for="addPromoOwner">Привязка ( Любой вид SteamID или ссылку на профиль Steam. 0 - Нет привязки ):</label>
+								<input type="text" class="form-control" name="addPromoOwner" id="addPromoOwner" value="0">
+
+								<label for="addPromoLifetime">Длительность ( Перевод дней в <a href="#" class="date-converter" data-coef="86400">сек.</a> | <a href="#" class="date-converter" data-coef="1440">мин.</a> ):</label>
+								<input type="number" min="0" class="form-control" name="addPromoLifetime" id="addPromoLifetime" value="0">
+
+								<input type="submit" name="addPromoSubmit" id="addPromoSubmit" value="Добавить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+				<div class="modal-dialog" role="document">
+					<div class="modal-content">
+						<div class="modal-header">
+							<strong class="modal-title">Редактирование промоткода</strong>
+							<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+								<span aria-hidden="true">×</span>
+							</button>
+						</div>
+						<div class="modal-body">
+							<form id="editVipForm" action="" method="post" class="bfp-butt">
+								<input type="hidden" class="form-control" name="editPromoID" id="editPromoID">
+
+								<label for="editPromoCode">Промокод:</label>
+								<input type="text" class="form-control" name="editPromoCode" id="editPromoCode">
+
+								<label for="editPromoDiscount">Скидка:</label>
+								<input type="number" min="1" max="100" class="form-control" name="editPromoDiscount" id="editPromoDiscount">
+
+								<label for="editPromoLimit">Лимит ( Макс. кол-во использований. 0 - Неограничено ):</label>
+								<input type="number" min="0" class="form-control" name="editPromoLimit" id="editPromoLimit">
+
+								<label for="editPromoOwner">Привязка ( Любой вид SteamID или ссылку на профиль Steam. 0 - Нет привязки ):</label>
+								<input type="text" class="form-control" name="editPromoOwner" id="editPromoOwner">
+
+								<label for="editPromoLifetime">Длительность ( Перевод дней в <a href="#" class="date-converter" data-coef="86400">сек.</a> | <a href="#" class="date-converter" data-coef="1440">мин.</a> ):</label>
+								<input type="number" min="0" class="form-control" name="editPromoLifetime" id="editPromoLifetime">
+
+								<input type="submit" name="editPromoSubmit" id="editPromoSubmit" value="Изменить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+				<div class="modal-dialog">
+					<div class="modal-content">
+						<div class="modal-header">
+							<strong class="modal-title">Удаление промокода</strong>
+							<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+								<span aria-hidden="true">×</span>
+							</button>
+						</div>
+						<div class="modal-body" id="deletePromoText">
+
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+
+							<form id="deleteVipForm" action="" method="post">
+								<input type="hidden" class="form-control" name="deletePromoID" id="deletePromoID">
+								<input type="submit" name="deletePromoSubmit" id="deletePromoSubmit" value="Удалить" class="btn btn-primary">
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<script type="text/javascript">
+				document.addEventListener("DOMContentLoaded", function(event) { 
+					$(document).ready(function() {
+						let lastSelectID = -1;
+						$('table tr').click(function() {
+							let thisObj = $(this);
+							let id = thisObj.data('id');
+							if (lastSelectID != id) {
+								$('#editPromoID').val(id);
+								$('#editPromoCode').val(thisObj.data('promo'));
+								$('#editPromoDiscount').val(thisObj.data('discount'));
+								$('#editPromoLimit').val(thisObj.data('limit'));
+								$('#editPromoOwner').val(thisObj.data('owner'));
+								$('#editPromoLifetime').val(thisObj.data('lifetime'));
+
+								$('#deletePromoID').val(id);
+								var textCont = $('#deletePromoText');
+								textCont.children('span').remove();
+								textCont.append('<span>Вы уверены, что хотите удалить промокод #'+ id +'?</span>');
+
+								lastSelectID = id;
+							}
+						});
+					});
+				});
+			</script>
+
+			<div class="table-responsive">
+				<table class="table table-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 6%;"><i class="fas fa-fingerprint"></i> ID</th>
+							<th style="width: 16%;"><i class="fas fa-tags"></i> Промокод</th>
+							<th style="width: 10%;"><i class="fas fa-percentage"></i> Скидка</th>
+							<th style="width: 10%;"><i class="fas fa-anchor"></i> Лимит</th>
+							<th style="width: 16%;"><i class="fas fa-mouse"></i> Кол-во использований</th>
+							<th style="width: 16%;"><i class="fas fa-user"></i> Привязка</th>
+							<th style="width: 16%;"><i class="fas fa-stopwatch"></i> Время действия</th>
+							<th style="width: 10%;"><i class="fas fa-directions"></i> Действие</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['PromoList']) {
+								foreach ($data['PromoList'] as $value) {
+									echo '<tr data-id="'. $value['id'] .'" 
+												data-promo="'. $value['promo'] .'" 
+												data-discount="'. $value['discount'] .'" 
+												data-limit="'. $value['limit'] .'" 
+												data-owner="'. $value['owner'] .'"
+												data-lifetime="'. $value['lifetime'] .'">
+										<td>'. $value['id'] .'</td>
+										<td style="text-transform: uppercase;">'. $value['promo'] .'</td>
+										<td>'. $value['discount'] .'%</td>
+										<td>'. ($value['limit'] ? $value['limit'] : 'Нет') .'</td>
+										<td>'. $value['use'] .'</td>
+										<td>'. ($value['owner'] ? '<a href="/player/'. $value['owner'] .'">'. $value['owner'] .'</a>' : $value['owner']) .'</td>
+										<td>'. ($value['lifetime'] ? date("d.m.Y H:i", $value['lifetime']) : 'Неограниченно') .'</td>
+										<td>
+											<a href="#" style="margin-right: 0.2em;" data-toggle="modal" data-target="#editModal"><i class="fas fa-edit"></i></a>
+											<a href="#" data-toggle="modal" data-target="#deleteModal"><i class="fas fa-trash"></i></a>
+										</td>
+									</tr>';
+								}
+							}
+							else {
+								echo '<tr><td colspan="8" class="text-center">Нет промокодов</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['PromoList_Pagination']) { echo $data['PromoList_Pagination']['View']; } ?>
+			</ul>
+		</div>
+
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Поиск</strong> <i class="fas fa-search right-icon"></i>
+			</div>
+			<form id="PayLogSearchForm" class="bfp-butt bfp-alt" method="get" action="">
+				<div class="input-group bfp-butt" id="chat_form">
+					<?php if ($data['SreachData']): ?>
+						<div class="input-group-append">
+							<button type="button" class="btn btn-primary" style="border-right: 2px solid #fff;" onclick="document.location = '/<?=App\Core\Route::getUrl();?>';" data-toggle="tooltip" data-placement="top" title="Верунться к списку">
+								<i class="fas fa-arrow-left"></i>
+							</button>
+						</div>
+					<?php endif; ?>
+					<input type="text" name="search" placeholder="ID / Payment ID / AccountID / System / Product / Summ / Message / Date" class="form-control">
+					<div class="input-group-append">
+						<button type="submit" class="btn btn-primary">Поиск</button>
+					</div>
+				</div>
+			</form>
+		</div>
+
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>История изменения баланса</strong> <i class="fas fa-history right-icon"></i>
+			</div>
+			<div class="table-responsive">
+
+				<table class="table table-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 5%;"><i class="fas fa-sort-numeric-down-alt"></i></th>
+							<th style="width: 10%;"><i class="fas fa-signature"></i> Payment ID</th>
+							<th style="width: 15%;"><i class="fas fa-user"></i> Польз.</th>
+							<th style="width: 10%;"><i class="fas fa-cash-register"></i> Система</th>
+							<th style="width: 10%;"><i class="fas fa-box-open"></i> Продукт</th>
+							<th style="width: 10%;"><i class="fas fa-money-bill-alt"></i> Сумма</th>
+							<th style="width: 30%;"><i class="fas fa-comment"></i> Сообщение</th>
+							<th style="width: 10%;"><i class="fas fa-clock"></i> Дата</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['PaysLogs']) {
+								foreach ($data['PaysLogs'] as $value) {
+									echo '<tr>
+										<td>'. $value['id'] .'</td>
+										<td>'. $value['payment_id'] .'</td>
+										<td><a href="/player/'. $value['account_id'] .'">'. $value['nickname'] .'</a></td>
+										<td>'. $value['pay_sys'] .'</td>
+										<td>'. $value['pay_product'] .'</td>
+										<td>'. $value['pay_sum'] .' <i class="fas fa-coins"></i></td>
+										<td>'. $value['message'] .'</td>
+										<td>'. date("d.m.Y H:i", $value['date']) .'</td>
+									</tr>';
+								}
+							}
+							else {
+								echo '<tr><td colspan="8" class="text-center">Нет логов</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['PaysLogs_Pagination']) { echo $data['PaysLogs_Pagination']['View']; } ?>
+			</ul>
+		</div>
+
+	</div>
+</section>
+
+<section class="no-padding-top no-padding-bottom">
+	<div class="container-fluid">
+		<div class="row">
+
+			<div class="col-md-6 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-archive"></i></div>
+						<strong>Всего логов</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['PaysLogsCountAll']?></div>
+				</div>
+			</div>
+
+			<div class="col-md-6 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-archive"></i></div>
+						<strong>Всего промокодов</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['PromoCount']?></div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>

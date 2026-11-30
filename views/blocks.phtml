@@ -1,0 +1,412 @@
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Муты</strong> <i class="fas fa-microphone-alt-slash right-icon"></i>
+			</div>
+			<div class="table-responsive"> 
+				<table class="table table-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 4%;"><i class="fas fa-user"></i></th>
+							<th style="width: 16%; text-align: left;">Игрок</th>
+							<th style="width: 10%;"><i class="fas fa-lock"></i> Тип</th>
+							<th style="width: 25%; text-align: left;"><i class="fas fa-exclamation-triangle"></i> Причина</th>
+							<th style="width: 4%;"><i class="fas fa-user-shield"></i></th>
+							<th style="width: 16%; text-align: left;">Админ</th>
+							<th style="width: 10%;"><i class="fas fa-stopwatch"></i> Срок</th>
+							<th style="width: 15%;"><i class="fas fa-clock"></i> Дата</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['Mutes']) {
+								foreach ($data['Mutes'] as $key => $mute) {
+									echo '<tr class="colaps-call" data-id="#colaps_mute_'. $key .'">
+										<td><img '. ($mute['userAvatar'] ? 'src="'. $mute['userAvatar'] .'"' : 'data-player="'. $mute['userAccountID'] .'"') .' style="border-radius: 50%; width: 20px;"></td>
+										<td class="text-left">'. $mute['name'] .'</td>
+										<td>'. $mute['typeIcon'] .'</td>
+										<td class="text-left">'. $mute['reason'] .'</td>
+										<td><img '. ($mute['adminAvatar'] ? 'src="'. $mute['adminAvatar'] .'"' : 'data-player="'. $mute['adminAccountID'] .'"') .' style="border-radius: 50%; width: 20px;"></td>
+										<td class="text-left">'. $mute['adminName'] .'</td>
+										<td>'. (!$mute['RemoveType'] ? $mute['length'] : $mute['state']) .'</td>
+										<td>'. $mute['created'] .'</td>
+									</tr>
+									<tr class="colaps-container" id="colaps_mute_'. $key .'">
+										<td colspan="8">
+											<div class="row servers-name">';
+
+											if ($data['UserData'] && ($data['UserData']['Flags']['unmute_all'] || $data['UserData']['Flags']['unmute_my'] || $data['UserData']['Flags']['mute_delete'])) {
+												echo '<div class="col-md-12">';
+												if (!$mute['RemoveType'] && ($data['UserData']['Flags']['unmute_all'] || ($data['UserData']['Flags']['unmute_my'] && $data['UserData']['account_id'] == $mute['adminAccountID']))) {
+													echo '<a href="/adminpanel/blocks?action=e_mute&type=unmute&data='. $mute['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-unlock"></i></a>
+														<a href="/adminpanel/blocks?action=e_mute&type=edit&data='. $mute['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-edit"></i></a>';
+												}
+												if ($data['UserData']['Flags']['mute_delete']) {
+													echo '<a href="/adminpanel/blocks?action=e_mute&type=delete&data='. $mute['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-trash-alt"></i></a>';
+												}
+												echo '</div>';
+											}
+
+											echo '<div class="col-md-4">Игрок: </div>
+												<div class="col-md-8"><a '. ($mute['userAccountID'] ? 'href="/player/'. $mute['userAccountID'] .'"' : '') .'>'. $mute['name'] .'</a></div>
+
+												<div class="col-md-4">Причина блокировки: </div>
+												<div class="col-md-8">'. $mute['reason'] .'</div>
+												<div class="col-md-4">Срок: </div>
+												<div class="col-md-8">'. $mute['length'] .' ( '. $mute['state'] .' )</div>
+												<div class="col-md-4">Выдана админом: </div>
+												<div class="col-md-8"><a '. ($mute['adminAccountID'] ? 'href="/player/'. $mute['adminAccountID'] .'"' : '') .'>'. $mute['adminName'] .'</a></div>
+												<div class="col-md-4">Сервер: </div>
+												<div class="col-md-8">'. ($mute['ip'] ? $mute['ip'] .':'. $mute['port'] : 'Блокировка выдана с сайта') .'</div>
+												<div class="col-md-4">Выдан: </div>
+												<div class="col-md-8">'. $mute['created'] .'</div>
+												<div class="col-md-4">Действует до: </div>
+												<div class="col-md-8">'. $mute['ends'] .'</div>';
+
+												if ($mute['RemoveType'] == 'U') {
+													echo '<div class="col-md-4">Причина снятия: </div>
+													<div class="col-md-8">'. $mute['ureason'] .'</div>
+													<div class="col-md-4">Блокировку снял: </div>
+													<div class="col-md-8"><a '. ($mute['adminUnmuteAccountID'] ? 'href="/player/'. $mute['adminUnmuteAccountID'] .'"' : '') .'>'. $mute['adminNameUnmute'] .'</a></div>
+													<div class="col-md-4">Дата снятия: </div>
+													<div class="col-md-8">'. $mute['RemovedOn'] .'</div>';
+												}
+												
+										echo '</div>
+										</td>
+									</tr>';
+								}
+							}
+							else {
+								echo '<tr><td colspan="8" class="text-center">Нет мутов</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['Mutes_Pagination']) { echo $data['Mutes_Pagination']['View']; } ?>
+			</ul>
+
+		</div>
+
+	</div>
+</section>
+
+<section id="blocks_bans_list">
+	<div class="container-fluid">
+		<div class="block card">
+
+			<div class="block-header">
+				<strong>Баны</strong> <i class="fas fa-user-lock right-icon"></i>
+			</div>
+			<div class="table-responsive"> 
+				<table class="table table-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 4%;"><i class="fas fa-user"></i></th>
+							<th style="width: 16%; text-align: left;">Игрок</th>
+							<th style="width: 10%;"><i class="fas fa-globe-europe"></i> Страна</th>
+							<th style="width: 25%; text-align: left;"><i class="fas fa-exclamation-triangle"></i> Причина</th>
+							<th style="width: 4%;"><i class="fas fa-user-shield"></i></th>
+							<th style="width: 16%; text-align: left;">Админ</th>
+							<th style="width: 10%;"><i class="fas fa-stopwatch"></i> Срок</th>
+							<th style="width: 15%;"><i class="fas fa-clock"></i> Дата</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['Bans']) {
+								foreach ($data['Bans'] as $key => $ban) {
+									echo '<tr class="colaps-call" data-id="#colaps_ban_'. $key .'">
+										<td><img '. ($ban['userAvatar'] ? 'src="'. $ban['userAvatar'] .'"' : 'data-player="'. $ban['userAccountID'] .'"') .' style="border-radius: 50%; width: 20px;"></td>
+										<td class="text-left">'. $ban['name'] .'</td>
+										<td><img src="/assets/images/flags/'. $ban['country'] .'.png" alt="'. $ban['country'] .'" style="width: 20px;"></td>
+										<td class="text-left">'. $ban['reason'] .'</td>
+										<td><img '. ($ban['adminAvatar'] ? 'src="'. $ban['adminAvatar'] .'"' : 'data-player="'. $ban['adminAccountID'] .'"') .' style="border-radius: 50%; width: 20px;"></td>
+										<td class="text-left">'. $ban['adminName'] .'</td>
+										<td>'. (!$ban['RemoveType'] ? $ban['length'] : $ban['state']) .'</td>
+										<td>'. $ban['created'] .'</td>
+									</tr>
+									<tr class="colaps-container" id="colaps_ban_'. $key .'">
+										<td colspan="8">
+											<div class="row servers-name">';
+
+											if ($data['UserData'] && ($data['UserData']['Flags']['unban_all'] || $data['UserData']['Flags']['unban_my'] || $data['UserData']['Flags']['ban_delete'])) {
+												echo '<div class="col-md-12">';
+												if (!$ban['RemoveType'] && ($data['UserData']['Flags']['unban_all'] || ($data['UserData']['Flags']['unban_my'] && $data['UserData']['account_id'] == $ban['adminAccountID']))) {
+													echo '<a href="/adminpanel/blocks?action=e_ban&type=unban&data='. $ban['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-unlock"></i></a>
+														<a href="/adminpanel/blocks?action=e_ban&type=edit&data='. $ban['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-edit"></i></a>';
+												}
+												if ($data['UserData']['Flags']['ban_delete']) {
+													echo '<a href="/adminpanel/blocks?action=e_ban&type=delete&data='. $ban['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-trash-alt"></i></a>';
+												}
+												echo '</div>';
+											}
+
+											echo '<div class="col-md-4">Игрок: </div>
+												<div class="col-md-8"><a '. ($ban['userAccountID'] ? 'href="/player/'. $ban['userAccountID'] .'"' : '') .'>'. $ban['name'] .'</a></div>
+												
+												<div class="col-md-4">Причина блокировки: </div>
+												<div class="col-md-8">'. $ban['reason'] .'</div>
+												<div class="col-md-4">Срок: </div>
+												<div class="col-md-8">'. $ban['length'] .' ( '. $ban['state'] .' )</div>
+												<div class="col-md-4">Выдана админом: </div>
+												<div class="col-md-8"><a '. ($ban['adminAccountID'] ? 'href="/player/'. $ban['adminAccountID'] .'"' : '') .'>'. $ban['adminName'] .'</a></div>
+												<div class="col-md-4">Сервер: </div>
+												<div class="col-md-8">'. ($ban['ip'] ? $ban['ip'] .':'. $ban['port'] : 'Блокировка выдана с сайта') .'</div>
+												<div class="col-md-4">Выдан: </div>
+												<div class="col-md-8">'. $ban['created'] .'</div>
+												<div class="col-md-4">Действует до: </div>
+												<div class="col-md-8">'. $ban['ends'] .'</div>';
+
+												if ($ban['RemoveType'] == 'U') {
+													echo '<div class="col-md-4">Причина снятия: </div>
+													<div class="col-md-8">'. $ban['ureason'] .'</div>
+													<div class="col-md-4">Блокировку снял: </div>
+													<div class="col-md-8"><a '. ($ban['adminUnmuteAccountID'] ? 'href="/player/'. $ban['adminUnmuteAccountID'] .'"' : '') .'>'. $ban['adminNameUnban'] .'</a></div>
+													<div class="col-md-4">Дата снятия: </div>
+													<div class="col-md-8">'. $ban['RemovedOn'] .'</div>';
+												}
+
+												if ($data['UserData'] && $data['UserData']['Flags']['full']) {
+													echo '<div class="col-md-4">Стана / IP: </div>
+													<div class="col-md-8">'. $ban['country'] .' / '. $ban['banIp'] .'</div>';
+												}
+												
+										echo '</div>
+										</td>
+									</tr>';
+								}
+							}
+							else {
+								echo '<tr><td colspan="8" class="text-center">Нет банов</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['Bans_Pagination']) { echo $data['Bans_Pagination']['View']; } ?>
+			</ul>
+
+		</div>
+	</div>
+</section>
+
+<section class="no-padding-top no-padding-bottom">
+	<div class="container-fluid">
+		<div class="row">
+
+			<div class="col-md-6 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-microphone-alt-slash"></i></div>
+						<strong>Всего мутов</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['MutesCount'];?></div>
+				</div>
+			</div>
+
+			<div class="col-md-6 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-user-lock"></i></div>
+						<strong>Всего банов</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['BansCount'];?></div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<style type="text/css">
+	.search-blocks-butt {
+		/* padding: 13px 17px; */
+		width: 50px;
+		height: 50px;
+		position: fixed;
+		bottom: 30px;
+		right: 30px;
+		background-color: #1d1e1f;
+		z-index: 999;
+		text-align: center;
+		-webkit-transition: background 0.1s linear 0s;
+		-moz-transition: background 0.1s linear 0s;
+		-o-transition: background 0.1s linear 0s;
+		transition: background 0.1s linear 0s;
+		cursor: pointer;
+	}
+	.search-blocks-butt:hover {
+		background-color: #ea4c3b;
+	}
+	.search-blocks-butt i {
+		color: #fff;
+		line-height: 3em;
+	}
+</style>
+<script type="text/javascript">
+	document.addEventListener("DOMContentLoaded", function(event) { 
+		let butt = $('.search-blocks-butt');
+
+		$(window).scroll(function(){
+			butt.each((index, item) => {
+				let itemObj = $(item);
+
+				let posDef = itemObj.data('pos-def');
+				let posChange = itemObj.data('pos-change');
+				
+				if (posDef && posChange) {
+					let changed = (itemObj.css('bottom') == posChange);
+					
+					if ($(this).scrollTop() > 130) {
+						if (!changed) {
+							itemObj.animate({bottom: posChange}, 1);
+						}
+					} else {
+						if (changed) {
+							itemObj.animate({bottom: posDef}, 300);
+						}
+					}
+				}
+			});
+		});
+
+		// butt.hover(
+		// 	function(){
+		// 		butt.prepend('<span style="margin: -14px 18px -14px -14px; padding: 13px 17px; background: #26292e;">Подробный поиск блокировок</span>');
+		// 	},
+		// 	function(){
+		// 		butt.children('span').remove();
+		// 	}
+		// );
+	});
+</script>
+<div class="modal fade" id="blocksSearchModal" tabindex="-1" role="dialog" aria-labelledby="blocksSearchModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered" role="document">
+		<div class="modal-content">
+			<div class="modal-header">
+				<strong class="modal-title"><i class="fas fa-search"></i> Подробный поиск блокировок</strong>
+				<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+					<span aria-hidden="true">×</span>
+				</button>
+			</div>
+			<div class="modal-body">
+				<form id="blocksSearchForm" class="bfp-butt" style="margin: 0.5em;">
+					<!-- <select name="blocksSearchType" id="blocksSearchType" class="form-control mb-3 mb-3 icon-symbols">
+						<option value="-1" selected="" disabled="">- Тип блокировки -</option>
+						<option value="0">&#xf502; Бан</option>
+						<option value="1">&#xf539; Микрофон</option>
+						<option value="2">&#xf4b3; Чат</option>
+						<option value="3">&#xf539;&#xf4b3; Микрофон + Чат</option>
+					</select> -->
+
+					<select name="blocksSearchType" id="blocksSearchType" class="form-control mb-3">
+						<option value="-1" selected="" disabled="">- Выберите тип поиска -</option>
+						<option value="0" data-args="class='form-control' type='text' placeholder='Введите никнейм'">Никнейм заблокированного</option>
+						<option value="1" data-args="class='form-control' type='text' placeholder='Введите любые данные от Steam'">Профиль Steam или любой тип SteamID заблокированного</option>
+						<option value="2" data-args="class='form-control bfp-input-date' type='date' min='5.04.2016' max='<?=date('d.m.Y');?>' placeholder='Введите дату'">Дата добавления блокировки</option>
+						<option value="3">Блокировки выданные админанистратором</option>
+					</select>
+
+					<div id="blocksSearchConteiner"></div>
+				</form>
+				<style type="text/css">
+					#blocksSearchType {
+						padding-right: 3em;
+					}
+					#blocksSearchSubmit {
+						margin: 0;
+					}
+					.bfp-input-date {
+						width: 100%;
+						padding-right: 1em !important;
+					}
+					.bfp-input-date::-webkit-calendar-picker-indicator {
+						background-image: linear-gradient(to right,#5f6773,#8a8d93), url('/assets/images/front-icons/calendar-alt-solid.svg');
+						background-repeat: no-repeat;
+						filter: invert(60%);
+						-webkit-filter: invert(60%);
+						opacity: 0.9;
+						background-position: -3px 0, 7.50px;
+						background-size: 1px 1.5em, 15px;
+						cursor: pointer;
+					}
+				</style>
+				<script type="text/javascript">
+					document.addEventListener("DOMContentLoaded", function(event) {
+						$(document).ready(function() {
+							let blocksSearch = $('#blocksSearchForm');
+							let blockTypeSelect = $('#blocksSearchType');
+
+							blockTypeSelect.change(function() {
+								let conteiner = $('#blocksSearchConteiner');
+								conteiner.slideUp("fast");
+								conteiner.children().remove();
+
+								let blockTypeValue = blockTypeSelect.val();
+								if (blockTypeValue > -1) {
+									let addButton = false;
+
+									if (blockTypeValue == 3) {
+										let adminsListBuff = '<select name="blocksSearchData" id="blocksSearchData" class="form-control mb-3">';
+
+										<?php
+											if ($data['AdminsList']) {
+												$adminsListBuff = '';
+												foreach ($data['AdminsList'] as $key => $value) {
+													$adminsListBuff .= '<option value="'.( $key+1) .'">'. $value['user'] .'</option>';
+												}
+
+												echo 'adminsListBuff += \''. $adminsListBuff .'\'; ';
+											}
+										?>
+
+										adminsListBuff += '</select>';
+
+										conteiner.append(adminsListBuff);
+										addButton = true;
+									}
+									else {
+										let daraArgs = blockTypeSelect.find('option[value="' + blockTypeValue + '"]').data('args');
+										if (daraArgs) {
+											conteiner.append('<input name="blocksSearchData" id="blocksSearchData" '+ daraArgs +'>');
+											addButton = true;
+										}
+									}
+
+									if (addButton) {
+										conteiner.append('<input type="submit" name="blocksSearchSubmit" id="blocksSearchSubmit" value="Поиск" class="btn btn-primary">');
+									}
+								}
+
+								conteiner.slideDown("fast");
+							});
+						});
+					});
+				</script>
+			</div>
+		</div>
+	</div>
+</div>
+
+<?php if ($data['FindData']): ?>
+<a href="/blocks" class="search-blocks-butt" data-pos-def="90px" data-pos-change="150px" style="bottom: 90px;">
+	<i class="fas fa-arrow-left"></i>
+</a>
+<?php endif; ?>
+<a id="search-blocks-butt" class="search-blocks-butt" data-pos-def="30px" data-pos-change="90px" data-toggle="modal" data-target="#blocksSearchModal">
+	<i class="fas fa-search"></i>
+	<!-- <i class="fas fa-filter"></i> -->
+</a>
+
+<!-- data-player="account_id" -->
+<script src="/assets/js/players_avatar.js"></script>
+<!-- class="servers-name" -->
+<script src="/assets/js/servers_name.js"></script>

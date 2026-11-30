@@ -1,0 +1,213 @@
+<?php if ($data['IsMyProfile']): ?>
+<!-- <div class="card left-container">
+	<div class="row head-button-bar">
+			<div class="col-md-12">
+				<a class="btn btn-default" href="/appellation">
+					<i class="fas fa-envelope-open-text"></i> Подать апелляцию
+				</a>
+			</div>
+	</div>
+</div> -->
+<?php endif; ?>
+
+<div class="block card">
+	<div class="block-header">
+		<strong>Муты</strong> <i class="fas fa-microphone-alt-slash right-icon"></i>
+	</div>
+	<div class="table-responsive"> 
+		<table class="table table-border table-dark text-center">
+			<thead>
+				<tr>
+					<th style="width: 10%;"><i class="fas fa-lock"></i> Тип</th>
+					<th style="width: 25%;"><i class="fas fa-exclamation-triangle"></i> Причина</th>
+					<th style="width: 25%;"><i class="fas fa-user-shield"></i> Админ</th>
+					<th style="width: 20%;"><i class="fas fa-stopwatch"></i> Срок</th>
+					<th style="width: 20%;"><i class="fas fa-clock"></i> Дата</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php
+					if ($data['PlayerBlocksData']['Mutes']) {
+						foreach ($data['PlayerBlocksData']['Mutes'] as $key => $mute) {
+							echo '<tr class="colaps-call" data-id="#colaps_mute_'. $key .'">
+								<td>'. $mute['typeIcon'] .'</td>
+								<td>'. $mute['reason'] .'</td>
+								<td><img data-player="'. $mute['adminAccountID'] .'" style="border-radius: 50%; width: 20px;"> '. $mute['adminName'] .'</td>
+								<td>'. (!$mute['RemoveType'] ? $mute['length'] : $mute['state']) .'</td>
+								<td>'. $mute['created'] .'</td>
+							</tr>
+							<tr class="colaps-container" id="colaps_mute_'. $key .'">
+								<td colspan="5">
+									<div class="row servers-name">';
+
+									if ($data['UserData'] && ($data['UserData']['Flags']['unmute_all'] || $data['UserData']['Flags']['unmute_my'])) {
+										echo '<div class="col-md-12">';
+										if (!$mute['RemoveType'] && ($data['UserData']['Flags']['unmute_all'] || ($data['UserData']['Flags']['unmute_my'] && $data['UserData']['account_id'] === $mute['adminAccountID']))) {
+											echo '<a href="/adminpanel/blocks?action=e_mute&type=unmute&data='. $mute['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-unlock"></i></a>
+												<a href="/adminpanel/blocks?action=e_mute&type=edit&data='. $mute['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-edit"></i></a>';
+										}
+										if ($data['UserData']['Flags']['mute_delete']) {
+											echo '<a href="/adminpanel/blocks?action=e_mute&type=delete&data='. $mute['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-trash-alt"></i></a>';
+										}
+										echo '</div>';
+									}
+
+									echo '<div class="col-md-4">Игрок: </div>
+										<div class="col-md-8"><a '. ($mute['userAccountID'] ? 'href="/player/'. $mute['userAccountID'] .'"' : '') .'>'. $mute['name'] .'</a></div>
+
+										<div class="col-md-4">Причина блокировки: </div>
+										<div class="col-md-8">'. $mute['reason'] .'</div>
+										<div class="col-md-4">Срок: </div>
+										<div class="col-md-8">'. $mute['length'] .' ( '. $mute['state'] .' )</div>
+										<div class="col-md-4">Выдана админом: </div>
+										<div class="col-md-8"><a '. ($mute['adminAccountID'] ? 'href="/player/'. $mute['adminAccountID'] .'"' : '') .'>'. $mute['adminName'] .'</a></div>
+										<div class="col-md-4">Сервер: </div>
+										<div class="col-md-8">'. ($mute['ip'] ? $mute['ip'] .':'. $mute['port'] : 'Блокировка выдана с сайта') .'</div>
+										<div class="col-md-4">Выдан: </div>
+										<div class="col-md-8">'. $mute['created'] .'</div>
+										<div class="col-md-4">Действует до: </div>
+										<div class="col-md-8">'. $mute['ends'] .'</div>';
+
+										if ($mute['RemoveType'] == 'U') {
+											echo '<div class="col-md-4">Причина снятия: </div>
+											<div class="col-md-8">'. $mute['ureason'] .'</div>
+											<div class="col-md-4">Блокировку снял: </div>
+											<div class="col-md-8"><a '. ($mute['adminUnmuteAccountID'] ? 'href="/player/'. $mute['adminUnmuteAccountID'] .'"' : '') .'>'. $mute['adminNameUnmute'] .'</a></div>
+											<div class="col-md-4">Дата снятия: </div>
+											<div class="col-md-8">'. $mute['RemovedOn'] .'</div>';
+										}
+										
+								echo '</div>
+								</td>
+							</tr>';
+						}
+					}
+					else {
+						echo '<tr><td colspan="5" class="text-center">Нет мутов</td></tr>';
+					}
+				?>
+			</tbody>
+		</table>
+	</div>
+
+	<ul class="pagination pagination-center">
+		<?php if ($data['PlayerBlocksData']['Mutes_Pagination']) { echo $data['PlayerBlocksData']['Mutes_Pagination']['View']; } ?>
+	</ul>
+</div>
+
+<div class="block card" id="blocks_bans_list">
+	<div class="block-header">
+		<strong>Баны</strong> <i class="fas fa-user-lock right-icon"></i>
+	</div>
+	<div class="table-responsive"> 
+		<table class="table table-border table-dark text-center">
+			<thead>
+				<tr>
+					<th style="width: 10%;"><i class="fas fa-globe-europe"></i> Страна</th>
+					<th style="width: 25%;"><i class="fas fa-exclamation-triangle"></i> Причина</th>
+					<th style="width: 25%;"><i class="fas fa-user-shield"></i> Админ</th>
+					<th style="width: 20%;"><i class="fas fa-stopwatch"></i> Срок</th>
+					<th style="width: 20%;"><i class="fas fa-clock"></i> Дата</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php
+					if ($data['PlayerBlocksData']['Bans']) {
+						foreach ($data['PlayerBlocksData']['Bans'] as $key => $ban) {
+							echo '<tr class="colaps-call" data-id="#colaps_ban_'. $key .'">
+								<td><img src="/assets/images/flags/'. $ban['country'] .'.png" alt="'. $ban['country'] .'" style="width: 20px;"></td>
+								<td>'. $ban['reason'] .'</td>
+								<td><img data-player="'. $ban['adminAccountID'] .'" style="border-radius: 50%; width: 20px;"> '. $ban['adminName'] .'</td>
+								<td>'. (!$ban['RemoveType'] ? $ban['length'] : $ban['state']) .'</td>
+								<td>'. $ban['created'] .'</td>
+							</tr>
+							<tr class="colaps-container" id="colaps_ban_'. $key .'">
+								<td colspan="5">
+									<div class="row servers-name">';
+
+									if ($data['UserData'] && ($data['UserData']['Flags']['unban_all'] || $data['UserData']['Flags']['unban_my'])) {
+										echo '<div class="col-md-12">';
+										if (!$ban['RemoveType'] && ($data['UserData']['Flags']['unban_all'] || ($data['UserData']['Flags']['unban_my'] && $data['UserData']['account_id'] === $mute['adminAccountID']))) {
+											echo '<a href="/adminpanel/blocks?action=e_ban&type=unban&data='. $ban['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-unlock"></i></a>
+												<a href="/adminpanel/blocks?action=e_ban&type=edit&data='. $ban['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-edit"></i></a>';
+										}
+										if ($data['UserData']['Flags']['ban_delete']) {
+											echo '<a href="/adminpanel/blocks?action=e_ban&type=delete&data='. $ban['bid'] .'" target="_blank" style="margin-right: 0.3em;"><i class="fas fa-trash-alt"></i></a>';
+										}
+										echo '</div>';
+									}
+
+									echo '<div class="col-md-4">Игрок: </div>
+										<div class="col-md-8"><a '. ($ban['userAccountID'] ? 'href="/player/'. $ban['userAccountID'] .'"' : '') .'>'. $ban['name'] .'</a></div>
+										
+										<div class="col-md-4">Причина блокировки: </div>
+										<div class="col-md-8">'. $ban['reason'] .'</div>
+										<div class="col-md-4">Срок: </div>
+										<div class="col-md-8">'. $ban['length'] .' ( '. $ban['state'] .' )</div>
+										<div class="col-md-4">Выдана админом: </div>
+										<div class="col-md-8"><a '. ($ban['adminAccountID'] ? 'href="/player/'. $ban['adminAccountID'] .'"' : '') .'>'. $ban['adminName'] .'</a></div>
+										<div class="col-md-4">Сервер: </div>
+										<div class="col-md-8">'. ($ban['ip'] ? $ban['ip'] .':'. $ban['port'] : 'Блокировка выдана с сайта') .'</div>
+										<div class="col-md-4">Выдан: </div>
+										<div class="col-md-8">'. $ban['created'] .'</div>
+										<div class="col-md-4">Действует до: </div>
+										<div class="col-md-8">'. $ban['ends'] .'</div>';
+
+										if ($ban['RemoveType'] == 'U') {
+											echo '<div class="col-md-4">Причина снятия: </div>
+											<div class="col-md-8">'. $ban['ureason'] .'</div>
+											<div class="col-md-4">Блокировку снял: </div>
+											<div class="col-md-8"><a '. ($ban['adminUnmuteAccountID'] ? 'href="/player/'. $ban['adminUnmuteAccountID'] .'"' : '') .'>'. $ban['adminNameUnban'] .'</a></div>
+											<div class="col-md-4">Дата снятия: </div>
+											<div class="col-md-8">'. $ban['RemovedOn'] .'</div>';
+										}
+
+										if ($data['UserData'] && $data['UserData']['Flags']['full']) {
+											echo '<div class="col-md-4">Стана / IP: </div>
+											<div class="col-md-8">'. $ban['country'] .' / '. $ban['banIp'] .'</div>';
+										}
+										
+								echo '</div>
+								</td>
+							</tr>';
+						}
+					}
+					else {
+						echo '<tr><td colspan="5" class="text-center">Нет банов</td></tr>';
+					}
+				?>
+			</tbody>
+		</table>
+	</div>
+
+	<ul class="pagination pagination-center">
+		<?php if ($data['PlayerBlocksData']['Bans_Pagination']) { echo $data['PlayerBlocksData']['Bans_Pagination']['View']; } ?>
+	</ul>
+</div>
+
+<!-- <div class="block card">
+	<div class="block-header">
+		<strong>Апелляции блокировок</strong> <i class="fas fa-gavel right-icon"></i>
+	</div>
+	<div class="table-responsive"> 
+		<table class="table table-border table-dark text-center">
+			<thead>
+			<tr>
+				<th style="width: 33.3%;"><i class="fas fa-lock"></i> Тип блокировки</th>
+				<th style="width: 33.3%;"><i class="fas fa-question"></i> Состояние</th>
+				<th style="width: 33.3%;"><i class="fas fa-clock"></i> Дата</th>
+			</tr>
+			</thead>
+			<tbody>
+			<tr>
+				<td colspan="3">Нет апелляций</td>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+</div> -->
+
+<!-- data-player="account_id" -->
+<script src="/assets/js/players_avatar.js"></script>
+<!-- class="servers-name" -->
+<script src="/assets/js/servers_name.js"></script>

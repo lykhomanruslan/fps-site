@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+	<head> 
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+		<title><?=$title . ' | ' . SITE_NAME?></title>
+		<meta name="description" content="KEYLON.SQUAD — это ваш выбор для высококачественной игры в Counter-Strike 2 на оптимизированных серверах. Мы обеспечиваем минимальный пинг и максимальный комфорт каждого игрока, беспрерывно работая над улучшением качества услуг. Присоединяйтесь к сообществу, где каждый момент в игре — совершенство." />
+		<meta name="keywords" content="keylonsquad, keysq, keylon, squad, project, cs2, cs, go, servers, aim, awp, public, retake, bhop, surf, ws, knife, vip, admin, кейлон, кей, кс, го, серверы, аим, авп, паблик, ретейк, бхоп, сюрф, вс, кнайф, скины, вип, админ" />
+		<meta name="author" content="Backend: OkyHek#2441 | Frontend: https://bootstrapious.com/p/bootstrap-4-dark-admin-premium & OkyHek#2441" />
+		<meta name="copyright" content="(c) KEYLON.SQUAD"> 
+		<meta http-equiv="Reply-to" content="">
+
+		<meta name="HandheldFriendly" content="true"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="format-detection" content="telephone=no"/>
+		<meta name="format-detection" content="address=no"/>
+		<meta name="robots" content="all,follow">
+		
+		<meta name="interkassa-verification" content="c4199805aa0148ed735765851419e66d" />
+
+		<!-- Bootstrap CSS-->
+		<link rel="stylesheet" href="/assets/vendor/bootstrap/css/bootstrap.min.css">
+		<!-- theme stylesheet-->
+		<link rel="stylesheet" href="/assets/css/style.default.css">
+		<link rel="stylesheet" href="/assets/css/bfp.css?v=1.0.4">
+		<!-- Font Awesome Icons-->
+		<link rel="stylesheet" href="/assets/vendor/fontawesome-5.13.0/css/all.min.css">
+		
+		<!-- Favicon-->
+		<link rel="shortcut icon" href="/assets/images/favicon.svg">
+		<!-- Tweaks for older IEs--><!--[if lt IE 9]>
+			<script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+			<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script><![endif]-->
+	</head>
+	<body>
+		<header class="header">
+			<nav class="navbar navbar-expand-lg">
+				<div class="search-panel">
+					<div class="search-inner d-flex align-items-center justify-content-center">
+						<div class="close-btn"><i class="fas fa-times"></i> Закрыть</div>
+						<form id="searchForm" action="/player/search" method="post">
+							<div class="form-group">
+								<input type="search" name="searchPlayer" placeholder="STEAM_1:1:390... / 7656119803...">
+								<button type="submit" class="submit"><i class="fas fa-search"></i></button>
+							</div>
+						</form>
+					</div>
+				</div>
+				<div class="container-fluid d-flex align-items-center justify-content-between" style="padding-left: 0;">
+					<div class="navbar-header">
+						<!-- Navbar Header-->
+						<a href="/" class="navbar-brand">
+							<div class="brand-text brand-big <?php echo isset($_COOKIE['_hnb']) ? '' : 'visible'; ?>">
+								<img src="/assets/images/keysq_main.svg" width="200" alt="<?=SITE_NAME;?>" style="margin: -1em auto;">
+							</div>
+							<div class="brand-text brand-sm <?php echo isset($_COOKIE['_hnb']) ? 'visible' : ''; ?>" style="margin: -1em auto;">
+								<img src="/assets/images/keysq_small.svg" height="50" alt="<?=SITE_NAME;?>">
+							</div>
+						</a>
+						<!-- Sidebar Toggle Btn-->
+						<button class="sidebar-toggle <?php echo isset($_COOKIE['_hnb']) ? 'active' : ''; ?>"><i class="<?php echo isset($_COOKIE['_hnb']) ? 'fas fa-arrow-right' : 'fas fa-arrow-left'; ?>"></i><!-- <i class="fa fa-long-arrow-left"></i> --></button>
+					</div>
+					<div class="right-menu list-inline no-margin-bottom">
+						<div class="list-inline-item" id="balanceMobile">
+							<a data-toggle="modal" data-target="#balanceModal" style="cursor: pointer;">
+								<i class="fas fa-wallet"></i><i class="fas fa-plus" style="margin-left: 0.2em; font-size: 0.75em;"></i>
+							</a>
+						</div>
+						<div class="list-inline-item">
+							<a href="#" class="search-open nav-link">
+								<i class="fas fa-search"></i>
+							</a>
+						</div>
+						<?php if($data['UserData']): ?>
+							<?php /* 
+							<div class="list-inline-item dropdown">
+								<a id="navbarDropdownMenuLink1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link messages-toggle">
+									<i class="fas fa-envelope"></i>
+									<span class="badge dashbg-3">5</span>
+								</a>
+
+									<div aria-labelledby="navbarDropdownMenuLink1" class="dropdown-menu messages"><a href="#" class="dropdown-item message d-flex align-items-center">
+										<div class="profile"><img src="/assets/img/avatar-3.jpg" alt="..." class="img-fluid">
+										<div class="status online"></div>
+										</div>
+										<div class="content">	 <strong class="d-block">Nadia Halsey</strong><span class="d-block">lorem ipsum dolor sit amit</span><small class="date d-block">9:30am</small></div></a><a href="#" class="dropdown-item message d-flex align-items-center">
+										<div class="profile"><img src="/assets/img/avatar-2.jpg" alt="..." class="img-fluid">
+										<div class="status away"></div>
+										</div>
+										<div class="content">	 <strong class="d-block">Peter Ramsy</strong><span class="d-block">lorem ipsum dolor sit amit</span><small class="date d-block">7:40am</small></div></a><a href="#" class="dropdown-item message d-flex align-items-center">
+										<div class="profile"><img src="/assets/img/avatar-1.jpg" alt="..." class="img-fluid">
+										<div class="status busy"></div>
+										</div>
+										<div class="content">	 <strong class="d-block">Sam Kaheil</strong><span class="d-block">lorem ipsum dolor sit amit</span><small class="date d-block">6:55am</small></div></a><a href="#" class="dropdown-item message d-flex align-items-center">
+										<div class="profile"><img src="/assets/img/avatar-5.jpg" alt="..." class="img-fluid">
+										<div class="status offline"></div>
+										</div>
+										<div class="content">	 <strong class="d-block">Sara Wood</strong><span class="d-block">lorem ipsum dolor sit amit</span><small class="date d-block">10:30pm</small></div></a><a href="#" class="dropdown-item text-center message"> <strong>See All Messages <i class="fa fa-angle-right"></i></strong></a>
+									</div>
+							</div>
+							*/ ?>
+
+							<!-- Login							 -->
+							<div class="list-inline-item logout">
+								<a id="logout" href="/logout" class="nav-link"> 
+									<i class="fas fa-sign-out-alt"></i> <span class="d-none d-sm-inline">Выйти</span>
+								</a>
+							</div>
+						<?php else: ?>
+							<div class="list-inline-item login">
+								<a id="login" href="/login" class="nav-link"> 
+									<i class="fab fa-steam-symbol"></i> <span class="d-none d-sm-inline">Войти </span>
+								</a>
+							</div>
+						<?php endif; ?>
+					</div>
+				</div>
+			</nav>
+		</header>
+
+		<div class="d-flex align-items-stretch">
+			<!-- Sidebar Navigation-->
+			<nav id="sidebar" class="block-def-animation <?php echo isset($_COOKIE['_hnb']) ? 'shrinked' : ''; ?>">
+				<!-- Sidebar Header-->
+				<?php if($data['UserData']): ?>
+					<div class="sidebar-header d-flex align-items-center">
+
+						<div class="avatar">
+							<a href="/player/<?=$data['UserData']['account_id']?>" data-toggle="tooltip" data-placement="top" title="Открыть профиль">
+								<img src="<?=$data['UserData']['avatar']?>" alt="<?=$data['UserData']['nickname']?> Avatar" class="img-fluid rounded-circle">
+							</a>
+						</div>
+
+						<div class="title">
+							<h1 class="h5">
+								<a href="/player/<?=$data['UserData']['account_id']?>" data-toggle="tooltip" data-placement="top" title="Открыть профиль"><?=$data['UserData']['nickname']?></a>
+							</h1>
+							<p>Баланс: <b id="userBalance"><?=$data['UserData']['balance']?></b> <i class="fas fa-coins"></i> 
+								<a data-toggle="modal" data-target="#balanceModal" style="cursor: pointer;">
+									<span data-toggle="tooltip" data-placement="top" title="Пополнить баланс">
+										<i class="fas fa-wallet" style="margin-right: 0;"></i><i class="fas fa-plus" style="margin-left: 0.3em; font-size: 1em;"></i>
+									</span>
+								</a>
+							</p>
+						</div>
+
+					</div>
+				<?php endif; ?>
+				<!-- Sidebar Navidation Menus-->
+				<span class="heading"></span>
+				<ul class="list-unstyled">
+					<li><a href="/"> <i class="fas fa-home" style="padding-right: 17px;"></i><span class="text">Главная </span></a></li>
+					<li><a href="/policy"> <i class="fas fa-book-reader" style="padding-right: 20px;"></i><span class="text">Соглашение и правила </span></a></li>
+					<li><a href="/store"> <i class="fas fa-shopping-cart" style="padding-right: 17px;"></i><!-- <i class="fas fa-gem"></i> --><span class="text">Привилегии </span></a></li>
+					<!--<li><a href="#serversStats" aria-expanded="false" data-toggle="collapse"> <i class="fas fa-list-ol"></i><span class="text">Игровая статистика </span></a>
+						<ul id="serversStats" class="collapse list-unstyled ">
+							<li><a href="/stats"><span class="text">Статистика игроков</span></a></li>
+							<li><a href="/stats/ranks"><span class="text">Распределение рангов</span></a></li>
+						</ul>
+					</li>-->
+					<li><a href="/blocks"> <i class="fas fa-user-lock" style="padding-right: 15px;"></i><span class="text">Игровые блокировки </span></a></li>
+					<!-- <li><a href="/forum"> <i class="fas fa-comments"></i>Форум </a></li> -->
+					<!--<li><a href="/players-with-privilege"> <i class="fas fa-crown"></i><span class="text">Игроки с привилегиями </span></a></li>-->
+				</ul>
+
+				<?php if ($data['UserData'] && $data['UserData']['Flags']['general']): ?>
+				<span class="heading">Администрирование</span>
+				<ul class="list-unstyled">
+					<li> <a href="/adminpanel"> <i class="fas fa-user-shield"></i></i><span class="text">Админ-панель </span></a></li>
+					<!-- <li> <a href="#"> <i class="fas fa-ban"></i>Добавить блокировку</a></li> -->
+				</ul>
+				<?php endif; ?>
+			</nav>
+			<!-- Sidebar Navigation end-->
+			
+			<div class="page-content block-def-animation <?php echo isset($_COOKIE['_hnb']) ? 'active' : ''; ?>">
+
+			<?php include App\Core\View::getPathViewFile($view_file); ?>
+
+			<footer class="footer">
+				<?php if(!isset($_COOKIE['__ccp'])): ?>
+					<div id="cookieMessage" class="card" style="position: fixed; bottom: 0; padding: 1em 2em; z-index: 998; margin: 0;">
+						<div class="row">
+							<div class="col-lg-9">
+								<span>Мы используем файлы cookie для хранения некоторых данных. Файлы cookie локально сохраняются на Вашем компьютере или мобильном устройстве. Чтобы принять использование файлов cookie нажмите «Принять все cookie», или продолжите просмотр сайта. <a href="/policy#privacy-policy">Политика обработки персональных данных</a></span>
+							</div>
+							<div class="col-lg-3 text-center">
+								<a style="margin: 1.2em 0;" onclick="document.cookie = '__ccp=1; path=/; max-age=31556926'; document.getElementById('cookieMessage').remove();" class="btn btn-danger px-4">Принять <i class="fas fa-cookie-bite"></i> cookie</a>
+							</div>
+						</div>
+					</div>
+				<?php endif; ?>
+				<?php if($data['UserData']): ?>
+					<div class="modal fade" id="balanceModal" tabindex="-1" role="dialog" aria-labelledby="balanceModalLabel" aria-hidden="true">
+						<div class="modal-dialog modal-dialog-centered" role="document">
+							<div class="modal-content">
+								<div class="modal-header">
+									<strong class="modal-title"><i class="fas fa-wallet"></i> Пополнение баланса</strong>
+									<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+										<span aria-hidden="true">×</span>
+									</button>
+								</div>
+								<div class="modal-body">
+									<p class="text-center">Ваш текущий баланс: <b id="userBalance"><?=$data['UserData']['balance']?></b> <i class="fas fa-coins"></i></p>
+
+									<form id="balanceForm" class="bfp-butt" style="margin: 0.5em;">
+										<input type="text" class="form-control" name="balanceSumm" id="balanceSumm" placeholder="Сумма пополнения в KEYCOIN" required>
+										<input type="text" class="form-control" name="balancePromo" id="balancePromo" placeholder="Промокод">
+										
+										<div class="btn-border text-center">
+											<?php /*<span>
+												<input type="radio" name="balancePayment" id="balancePaymentQiwi" value="qiwi" class="radio-template" checked="checked">
+												<label for="balancePaymentQiwi"><img src="/assets/images/qiwi.svg"></label>
+												<!-- <label for="balancePaymentQiwi"><b>QIWI</b> ( VISA / MASTERCARD / МИР )</label> -->
+											</span> */ ?>
+
+											<?php /*<span>
+												<input type="radio" name="balancePayment" id="balancePaymentInterkassa" value="interkassa" class="radio-template">
+												<label for="balancePaymentInterkassa"><img src="/assets/images/interkassa.svg"></label>
+												<!-- <label for="balancePaymentInterkassa"><b>Interkassa</b> ( Большинство платёжных систем )</label> -->
+											</span> */ ?>
+											
+											<?php /*<span>
+												<input type="radio" name="balancePayment" id="balancePaymentEnot" value="enot" class="radio-template">
+												<label for="balancePaymentEnot"><img src="/assets/images/enot.svg"></label>
+												<!-- <label for="balancePaymentEnot"><b>Enot</b> ( Большинство платёжных систем )</label> -->
+											</span> */ ?>
+
+											<span>
+                                                <input type="radio" name="balancePayment" id="balanceFreekassa" value="freekassa" class="radio-template">
+                                                <label for="balanceFreekassa"><img src="/assets/images/freekassa.svg"></label>
+                                                <!-- <label for="balancePaymentEnot"><b>Enot</b> ( Большинство платёжных систем )</label> -->
+                                            </span>
+										</div>
+
+										<div class="text-center">
+											<input id="balanceOffer" name="balanceOffer" type="checkbox" class="checkbox-template" required>
+											<label for="balanceOffer">Я согласен(на) с условиями <a href="/policy#offer" target="_blank">договора оферты</a></label>.
+										</div>
+
+										<input type="submit" name="balanceSubmit" id="balanceSubmit" value="Пополнить" class="btn btn-primary disabled" style="margin: 0;" disabled>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				<?php endif; ?>
+
+				<div class="footer__block block no-margin-bottom">
+					<div class="container-fluid text-center">
+						<p class="no-margin-bottom">&copy; <?=SITE_NAME;?>, 2021-<?=date("Y")?></p>
+						<p class="no-margin-bottom">Web developed by OkyHek</p>
+					</div>
+				</div>
+			</footer>
+			</div>
+		</div>
+
+		<!-- Font Awesome CSS-->
+		<!-- <link rel="stylesheet" href="/assets/vendor/font-awesome/css/font-awesome.min.css"> Deprecated -->
+		<!-- Font Awesome Icons-->
+		<!-- <link rel="stylesheet" href="/assets/vendor/fontawesome-5.13.0/css/all.min.css"> Move to head for fix items jump -->
+		<!-- Custom Font Icons CSS-->
+		<link rel="stylesheet" href="/assets/css/font.css">
+		<!-- Google fonts - Muli-->
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Muli:300,400,700">
+		<!-- Animation lib for pop-up message -->
+		<link rel="stylesheet" href="/assets/css/animate.min.css">
+
+		<style type="text/css">
+			@media (min-width: 1200px) {
+				#balanceMobile {
+					display: none;
+				}
+			}
+		</style>
+
+		<!-- JavaScript files-->
+		<script src="/assets/vendor/jquery/jquery.min.js"></script>
+		<script src="/assets/vendor/popper.js/umd/popper.min.js"> </script>
+		<script src="/assets/vendor/bootstrap/js/bootstrap.min.js"></script>
+		<script src="/assets/vendor/bootstrap-notify/bootstrap-notify.min.js"></script>
+		<script src="/assets/vendor/jquery.cookie/jquery.cookie.js"> </script>
+		<script src="/assets/vendor/jquery-validation/jquery.validate.min.js"></script>
+		<script src="/assets/js/front.js"></script>
+		<!-- <script defer src="/assets/vendor/fontawesome-5.13.0/js/all.min.js"></script> -->
+		<!-- <script src="https://blackflash.ru/assets/vendor/snowstorm/snowstorm-min.js"></script>
+		<script type="text/javascript">
+			snowStorm.followMouse = false;
+			snowStorm.freezeOnBlur = false;
+			snowStorm.usePositionFixed = true;
+			snowStorm.flakesMax = 32;
+			snowStorm.zIndex = 99999999;
+		</script> -->
+	</body>
+</html>

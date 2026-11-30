@@ -1,0 +1,171 @@
+<section>
+  <div class="container-fluid">
+	<div class="row">
+	  <div class="col-lg-4">
+
+		<div class="card card-profile">
+		  <div style="background-image: url('/assets/images/slides/slide_1.jpg');" class="card-header"></div>
+		  <div class="card-body text-center">
+			<img src="<?=$data['PlayerProfile']['avatar']?>" alt="<?=$data['PlayerProfile']['nickname']?> avatar" class="card-profile-img">
+			<h4 data-toggle="tooltip" data-placement="top" class="mb-3 text-gray-light <?=(isset($data['PlayerProfile']['online']) && $data['PlayerProfile']['online'] ?  'player-online' : '');?>" 
+				title="<?=(isset($data['PlayerProfile']['online']) ? ( $data['PlayerProfile']['online'] ? 'Онлайн' : 'Офлайн' ) : 'Не зарегистрирован на сайте');?>"
+				><?=$data['PlayerProfile']['nickname']?></h4>
+			<p class="mb-4"><?=$data['PlayerProfile']['privilege']?></p>
+		  </div>
+		</div>
+
+		<div class="card">
+			<div class="row head-button-bar">
+				<div class="col-md-12">
+					<a class="btn btn-default" href="https://steamcommunity.com/profiles/<?=$data['PlayerProfile']['steamid64']?>" target="_blank">
+						<i class="fab fa-steam"></i> Профиль Steam
+					</a>
+				</div>
+
+				<?php if ($data['IsMyProfile']): ?>
+					<div class="col-md-12">
+						<a class="btn btn-default" href="https://discord.gg/AQQ4Am5zBj" target="_blank">
+							<i class="fas fa-gavel"></i> Апелляция блокировки
+						</a>
+					</div>
+				<?php endif; ?>
+
+				<?php if ($data['UserData']): ?>
+					<?php if ($data['UserData']['Flags']['general'] || $data['UserData']['Flags']['ban'] || $data['UserData']['Flags']['mute']): ?>
+						<div class="col-md-12">
+							<hr />
+						</div>
+					<?php endif; ?>
+					<?php if ($data['UserData'] && $data['UserData']['Flags']['general']): ?>
+						<div class="col-md-12">
+							<a class="btn btn-default" href="/adminpanel/user/<?=$data['PlayerProfile']['account_id'];?>">
+								<i class="fas fa-user-shield"></i> Открыть в админ-панеле
+							</a>
+						</div>
+					<?php endif; ?>
+					<?php if ($data['UserData']['Flags']['ban'] || $data['UserData']['Flags']['mute']): ?>
+						<div class="col-md-12">
+							<a class="btn btn-default" href="/adminpanel/blocks?action=add-block&data=<?=$data['PlayerProfile']['data']?>">
+								<i class="fas fa-user-lock"></i> Выдать игровую блокировку
+							</a>
+						</div>
+					<?php endif; ?>
+				<?php endif; ?>
+			</div>
+		</div>
+
+	  </div>
+	  <div class="col-lg-8">
+
+		<div class="card">
+			<div class="row head-button-bar">
+				<div class="col-md">
+					<a href="/player/<?=$data['PlayerProfile']['account_id']?>/?v=stats" id="player_stats" class="btn btn-default">
+						<i class="fas fa-crosshairs"></i> Статистика
+					</a>
+				</div>
+
+				<?php if($data['IsMyProfile']): ?>
+					<div class="col-md-4">
+						<a href="/player/<?=$data['PlayerProfile']['account_id']?>/?v=data" id="player_data" class="btn btn-default">
+							<i class="fas fa-person-booth"></i> Личный кабинет
+						</a>
+					</div>
+				<?php endif; ?>
+
+				<div class="col-md">
+					<a href="/player/<?=$data['PlayerProfile']['account_id']?>/?v=blocks" id="player_blocks" class="btn btn-default">
+						<i class="fas fa-user-lock"></i> Блокировки
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<?php include App\Core\View::getPathViewFile($data['PlayerView']); ?>
+
+		<script type="text/javascript">
+			document.addEventListener("DOMContentLoaded", function(event) { 
+				$(document).ready(function() {
+					var userDisplayWidth = $(window).width();
+					if (userDisplayWidth > 986) {
+						$('.left-container').appendTo( $('.container-fluid .row .col-lg-4') );
+					}
+
+					$('#<?=$data['PlayerSelection'];?>').addClass('active');
+					<?php if($data['IsMyProfile']): ?>
+						$('.sidebar-header').css({
+							'border-left': '3px solid #de5e60',
+							'margin-left': '0',
+							'padding-left': '12px'
+						});
+					<?php endif; ?>
+				});
+			});
+		</script>
+
+		<!-- <div class="card">
+		  <div class="card-header">
+			<div class="input-group">
+			  <input type="text" placeholder="Message" class="form-control">
+			  <div class="input-group-append">
+				<button type="button" class="btn btn-outline-secondary"><i class="fa fa-send"></i></button>
+			  </div>
+			</div>
+		  </div>
+		  <div class="list-group card-list-group">
+			<div class="list-group-item py-5">
+			  <div class="media">
+				<div style="background-image: url(https://d19m59y37dris4.cloudfront.net/dark-admin-premium/1-4-6/img/avatar-7.jpg)" class="media-object avatar avatar-md mr-3"></div>
+				<div class="media-body">
+				  <div class="media-heading"><small class="float-right">10 min</small>
+					<h5 class="text-gray">Nathan Andrews</h5>
+				  </div>
+				  <div class="text-small">One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections</div>
+				  <div class="media-list">
+					<div class="media mt-4">
+					  <div style="background-image: url(https://d19m59y37dris4.cloudfront.net/dark-admin-premium/1-4-6/img/avatar-3.jpg)" class="media-object avatar mr-3"></div>
+					  <div class="media-body text-muted text-small"><strong class="text-gray">Serenity Mitchelle: </strong>&nbsp; The bedding was hardly able to cover it and seemed ready to slide off any moment. His many legs, pitifully thin compared with the size of the rest of him, waved about helplessly as he looked. "What's happened to me?" he thought. It wasn't a dream.</div>
+					</div>
+					<div class="media mt-4">
+					  <div style="background-image: url(https://d19m59y37dris4.cloudfront.net/dark-admin-premium/1-4-6/img/avatar-1.jpg)" class="media-object avatar mr-3"></div>
+					  <div class="media-body text-muted text-small"><strong class="text-gray">Tony O'Brian: </strong>&nbsp; His room, a proper human room although a little too small, lay peacefully between its four familiar walls. A collection of textile samples lay spread out on the table.</div>
+					</div>
+				  </div>
+				</div>
+			  </div>
+			</div>
+			<div class="list-group-item py-5">
+			  <div class="media">
+				<div style="background-image: url(https://d19m59y37dris4.cloudfront.net/dark-admin-premium/1-4-6/img/avatar-7.jpg)" class="media-object avatar avatar-md mr-3"></div>
+				<div class="media-body">
+				  <div class="media-heading"><small class="float-right text-muted">12 min</small>
+					<h5>Nathan Andrews</h5>
+				  </div>
+				  <div class="text-small">Samsa was a travelling salesman - and above it there hung a picture that he had recently cut out of an illustrated magazine and housed in a nice, gilded frame.</div>
+				</div>
+			  </div>
+			</div>
+			<div class="list-group-item py-5">
+			  <div class="media">
+				<div style="background-image: url(https://d19m59y37dris4.cloudfront.net/dark-admin-premium/1-4-6/img/avatar-7.jpg)" class="media-object avatar avatar-md mr-3"></div>
+				<div class="media-body">
+				  <div class="media-heading"><small class="float-right text-muted">34 min</small>
+					<h5>Nathan Andrews</h5>
+				  </div>
+				  <div class="text-small">He must have tried it a hundred times, shut his eyes so that he wouldn't have to look at the floundering legs, and only stopped when he began to feel a mild, dull pain there that he had never felt before.</div>
+				  <div class="media-list">
+					<div class="media mt-4">
+					  <div style="background-image: url(https://d19m59y37dris4.cloudfront.net/dark-admin-premium/1-4-6/img/avatar-6.jpg)" class="media-object avatar mr-3"></div>
+					  <div class="media-body text-muted text-small"><strong class="text-gray">Javier Gregory: </strong>&nbsp;One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections</div>
+					</div>
+				  </div>
+				</div>
+			  </div>
+			</div>
+		  </div>
+		</div> -->
+
+	  </div>
+	</div>
+  </div>  
+</section>

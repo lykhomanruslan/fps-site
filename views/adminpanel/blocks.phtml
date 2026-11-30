@@ -1,0 +1,395 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item"><a href="/adminpanel">Админ-панель</a></li>
+			<li class="breadcrumb-item"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<?php if ($data['modalData']): ?>
+		<script type="text/javascript">
+			document.addEventListener("DOMContentLoaded", function(event) { 
+				$(document).ready(function() {
+					$('#unblockModal').modal('show');
+				});
+			});
+		</script>
+		<div class="modal" id="unblockModal" tabindex="-1" role="dialog" aria-labelledby="unblockModalLabel" aria-hidden="false">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+
+				<?php if ($data['modalData']['action_type'] == 'e_ban_unban'): ?>
+					<div class="modal-header">
+						<strong class="modal-title">Разбан для <?=$data['modalData']['name'];?></strong>
+						<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+							<span aria-hidden="true">×</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<form id="unbanForm" action="" method="post" class="bfp-butt">
+							<label for="unbanReason">Причина разбана:</label>
+							<input type="text" class="form-control" name="unbanReason" id="unbanReason" required>
+
+							<input type="submit" name="unbanSubmit" id="unbanSubmit" value="Разбанить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+						</form>
+					</div>
+				<?php elseif ($data['modalData']['action_type'] == 'e_ban_edit'): ?>
+					<div class="modal-header">
+						<strong class="modal-title">Редактирование бана</strong>
+						<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+							<span aria-hidden="true">×</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<form id="editBanForm" action="" method="post" class="bfp-butt">
+							<label for="editBanType">Тип бликровки: </label>
+							<select class="form-control bfp-select icon-symbols" name="editBanType" id="editBanType">
+								<option value="0" <?php if ($data['modalData']['type'] == 0) echo 'selected=""'; ?>>&#xf3f6; SteamID</option>
+								<option value="1" <?php if ($data['modalData']['type'] == 1) echo 'selected=""'; ?>>&#xf6ff; IP Address</option>
+							</select>
+
+							<label for="editBanNickname">Никнейм:</label>
+							<input type="text" class="form-control" name="editBanNickname" id="editBanNickname" value="<?=$data['modalData']['name'];?>" required>
+
+							<label for="editBanSteamID">Любой вид SteamID или ссылка на профиль Steam:</label>
+							<input type="text" class="form-control" name="editBanSteamID" id="editBanSteamID" value="<?=$data['modalData']['authid'];?>" required>
+
+							<label for="editBanIP">IP адрес:</label>
+							<input type="text" class="form-control" name="editBanIP" id="editBanIP" placeholder="Опционально" value="<?=$data['modalData']['banIp'];?>">
+
+							<label for="editBanReason">Причина бана: </label>
+							<select class="form-control bfp-select" name="editBanReason" id="editBanReason" data-custom="#editBanReasonCustomBlock" required>
+								<option value="-1" disabled="">- Выберите причину -</option>
+								<?php
+									if ($data['SettingsData']['bans.reasons']['Data']) {
+										foreach ($data['SettingsData']['bans.reasons']['Data'] as $key => $reason) {
+											echo '<option value="'. $key .'">'. $reason .'</option>';
+										}
+									}
+								?>
+								<option value="-2" selected="">- Указать другую причину -</option>
+							</select>
+
+							<div id="editBanReasonCustomBlock">
+								<label for="editBanReasonCustom">Кастомная причина:</label>
+								<input type="text" class="form-control" name="editBanReasonCustom" id="editBanReasonCustom" value="<?=$data['modalData']['reason'];?>">
+							</div>
+							
+							<label for="editBanExpired">Срок бана: </label>
+							<select class="form-control bfp-select" name="editBanExpired" id="editBanExpired" required>
+								<option value="-1" disabled="">- Выберите срок -</option>
+								<?php
+									if ($data['SettingsData']['blocks.times']['Name']) {
+										foreach ($data['SettingsData']['blocks.times']['Name'] as $key => $length) {
+											echo '<option value="'. $key .'" '. ($data['SettingsData']['blocks.times']['Data'][$key] == $data['modalData']['length'] ? 'selected=""' : '') .'>'. $length .'</option>';
+										}
+									}
+								?>
+							</select>
+
+							<input type="submit" name="editBanSubmit" id="editBanSubmit" value="Изменить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+						</form>
+					</div>
+				<?php elseif ($data['modalData']['action_type'] == 'e_ban_delete'): ?>
+					<div class="modal-header">
+						<strong class="modal-title">Удаление бана</strong>
+						<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+							<span aria-hidden="true">×</span>
+						</button>
+					</div>
+					<div class="modal-body" id="deleteVipText">
+						Вы уверены, что хотите удалить бан <?=$data['modalData']['name'];?>?
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+
+						<form id="deleteBanForm" action="" method="post">
+							<input type="submit" name="deleteBanSubmit" id="deleteBanSubmit" value="Удалить" class="btn btn-primary">
+						</form>
+					</div>
+				<?php elseif ($data['modalData']['action_type'] == 'e_mute_unmute'): ?>
+					<div class="modal-header">
+						<strong class="modal-title">Размут для <?=$data['modalData']['name'];?></strong>
+						<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+							<span aria-hidden="true">×</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<form id="unmuteForm" action="" method="post" class="bfp-butt">
+							<label for="unmuteReason">Причина размута:</label>
+							<input type="text" class="form-control" name="unmuteReason" id="unmuteReason" required>
+
+							<input type="submit" name="unmuteSubmit" id="unmuteSubmit" value="Размутить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+						</form>
+					</div>
+				<?php elseif ($data['modalData']['action_type'] == 'e_mute_edit'): ?>
+					<div class="modal-header">
+						<strong class="modal-title">Редактирование мута</strong>
+						<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+							<span aria-hidden="true">×</span>
+						</button>
+					</div>
+					<div class="modal-body">
+						<form id="editMuteForm" action="" method="post" class="bfp-butt">
+							<label for="editMuteType">Тип бликровки: </label>
+							<select class="form-control bfp-select icon-symbols" name="editMuteType" id="editMuteType">
+								<option value="0" <?php if ($data['modalData']['type'] == 1) echo 'selected=""'; ?>>&#xf539; Микрофон (Mute)</option>
+								<option value="1" <?php if ($data['modalData']['type'] == 2) echo 'selected=""'; ?>>&#xf4b3; Чат (Gag)</option>
+								<option value="2" <?php if ($data['modalData']['type'] == 3) echo 'selected=""'; ?>>&#xf539;&#xf4b3; Микрофон + Чат (Silence)</option>
+							</select>
+
+							<label for="editMuteNickname">Никнейм:</label>
+							<input type="text" class="form-control" name="editMuteNickname" id="editMuteNickname" value="<?=$data['modalData']['name'];?>" required>
+
+							<label for="editMuteSteamID">Любой вид SteamID или ссылка на профиль Steam:</label>
+							<input type="text" class="form-control" name="editMuteSteamID" id="editMuteSteamID" value="<?=$data['modalData']['authid'];?>" required>
+
+							<label for="editMuteReason">Причина мута: </label>
+							<select class="form-control bfp-select" name="editMuteReason" id="editMuteReason" data-custom="#editMuteReasonCustomBlock" required>
+								<option value="-1" disabled="">- Выберите причину -</option>
+								<?php
+									if ($data['SettingsData']['mute.reasons']['Data']) {
+										foreach ($data['SettingsData']['mute.reasons']['Data'] as $key => $reason) {
+											echo '<option value="'. $key .'">'. $reason .'</option>';
+										}
+									}
+								?>
+								<option value="-2" selected="">- Указать другую причину -</option>
+							</select>
+
+							<div id="editMuteReasonCustomBlock">
+								<label for="editMuteReasonCustom">Кастомная причина:</label>
+								<input type="text" class="form-control" name="editMuteReasonCustom" id="editMuteReasonCustom" value="<?=$data['modalData']['reason'];?>">
+							</div>
+							
+							<label for="editMuteExpired">Срок мута: </label>
+							<select class="form-control bfp-select" name="editMuteExpired" id="editMuteExpired" required>
+								<option value="-1" disabled="">- Выберите срок -</option>
+								<?php
+									if ($data['SettingsData']['blocks.times']['Name']) {
+										foreach ($data['SettingsData']['blocks.times']['Name'] as $key => $length) {
+											echo '<option value="'. $key .'" '. ($data['SettingsData']['blocks.times']['Data'][$key] == $data['modalData']['length'] ? 'selected=""' : '') .'>'. $length .'</option>';
+										}
+									}
+								?>
+							</select>
+
+							<input type="submit" name="editMuteSubmit" id="editMuteSubmit" value="Изменить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+						</form>
+					</div>
+				<?php elseif ($data['modalData']['action_type'] == 'e_mute_delete'): ?>
+					<div class="modal-header">
+						<strong class="modal-title">Удаление мута</strong>
+						<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+							<span aria-hidden="true">×</span>
+						</button>
+					</div>
+					<div class="modal-body" id="deleteVipText">
+						Вы уверены, что хотите удалить мут <?=$data['modalData']['name'];?>?
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+
+						<form id="deleteMuteForm" action="" method="post">
+							<input type="submit" name="deleteMuteSubmit" id="deleteMuteSubmit" value="Удалить" class="btn btn-primary">
+						</form>
+					</div>
+				<?php endif; ?>
+					
+				</div>
+			</div>
+		</div>
+	<?php endif; ?>
+
+	<div class="container-fluid">
+		<div class="row">
+
+		<?php if ($data['UserData']['Flags']['ban']): ?>
+			<div class="col-md-6 col-12">
+				<div class="block card">
+					<div class="block-header">
+						<strong>Добавить бан</strong> <i class="fas fa-ban right-icon"></i>
+					</div>
+
+					<form id="addBan" class="bfp-butt" method="post" action="">
+						<div class="form-group">
+							<label for="addBanType">Тип бликровки: </label>
+							<select class="form-control bfp-select icon-symbols" name="addBanType" id="addBanType">
+								<option value="0" selected="">&#xf3f6; SteamID</option>
+								<option value="1">&#xf6ff; IP Address</option>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label for="addBanNickname">Никнейм:</label>
+							<input type="text" class="form-control" name="addBanNickname" id="addBanNickname" value="<?php if(isset($data['Save']['ban']['nickname'])) echo $data['Save']['ban']['nickname']; ?>" required>
+						</div>
+						<div class="form-group">
+							<label for="addBanSteamID">Любой вид SteamID или ссылка на профиль Steam:</label>
+							<input type="text" class="form-control" name="addBanSteamID" id="addBanSteamID" value="<?php if(isset($data['Save']['ban']['steamid'])) echo $data['Save']['ban']['steamid']; ?>" required>
+						</div>
+						<div class="form-group">
+							<label for="addBanIP">IP адрес:</label>
+							<input type="text" class="form-control" name="addBanIP" id="addBanIP" placeholder="Опционально" value="<?php if(isset($data['Save']['ban']['ip'])) echo $data['Save']['ban']['ip']; ?>">
+						</div>
+
+						<div class="form-group">
+							<label for="addBanReason">Причина бана: </label>
+							<select class="form-control bfp-select" name="addBanReason" id="addBanReason" data-custom="#addBanReasonCustomBlock" required>
+								<option value="-1" selected="" disabled="">- Выберите причину -</option>
+								<?php
+									if ($data['SettingsData']['bans.reasons']['Data']) {
+										foreach ($data['SettingsData']['bans.reasons']['Data'] as $key => $reason) {
+											echo '<option value="'. $key .'">'. $reason .'</option>';
+										}
+									}
+								?>
+								<option value="-2">- Указать другую причину -</option>
+							</select>
+						</div>
+						<div class="form-group" id="addBanReasonCustomBlock" style="display: none;">
+							<label for="addBanReasonCustom">Кастомная причина:</label>
+							<input type="text" class="form-control" name="addBanReasonCustom" id="addBanReasonCustom">
+						</div>
+
+						<div class="form-group">
+							<label for="addBanExpired">Срок бана: </label>
+							<select class="form-control bfp-select" name="addBanExpired" id="addBanExpired" required>
+								<option value="-1" selected="" disabled="">- Выберите срок -</option>
+								<?php
+									if ($data['SettingsData']['blocks.times']['Name']) {
+										foreach ($data['SettingsData']['blocks.times']['Name'] as $key => $length) {
+											echo '<option value="'. $key .'">'. $length .'</option>';
+										}
+									}
+								?>
+							</select>
+						</div>
+						
+						<!-- <div class="form-group">
+							<label for="addBanDemo">Ссылка на демку:</label>
+							<input type="text" class="form-control" name="addBanDemo" id="addBanDemo" placeholder="Опционально">
+						</div> -->
+
+						<input type="submit" name="addBanSubmit" id="addBanSubmit" value="Добавить" class="btn btn-primary" style="margin: 0;">
+					</form>
+				</div>
+			</div>
+		<?php 
+			endif; 
+			if ($data['UserData']['Flags']['mute']):
+		?>
+			<div class="col-md-6 col-12">
+				<div class="block card">
+					<div class="block-header">
+						<strong>Добавить мут</strong> <i class="fas fa-microphone-alt-slash right-icon"></i>
+					</div>
+
+					<form id="addMute" class="bfp-butt" method="post" action="">
+						<div class="form-group">
+							<label for="addMuteType">Тип бликровки: </label>
+							<select class="form-control bfp-select icon-symbols" name="addMuteType" id="addMuteType">
+								<option value="0" selected="">&#xf539; Микрофон (Mute)</option>
+								<option value="1">&#xf4b3; Чат (Gag)</option>
+								<option value="2">&#xf539;&#xf4b3; Микрофон + Чат (Silence)</option>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label for="addMuteNickname">Никнейм:</label>
+							<input type="text" class="form-control" name="addMuteNickname" id="addMuteNickname" value="<?php if(isset($data['Save']['mute']['nickname'])) echo $data['Save']['mute']['nickname']; ?>" required>
+						</div>
+						<div class="form-group">
+							<label for="addMuteSteamID">Любой вид SteamID или ссылка на профиль Steam:</label>
+							<input type="text" class="form-control" name="addMuteSteamID" id="addMuteSteamID" value="<?php if(isset($data['Save']['mute']['steamid'])) echo $data['Save']['mute']['steamid']; ?>" required>
+						</div>
+
+						<div class="form-group">
+							<label for="addMuteReason">Причина мута: </label>
+							<select class="form-control bfp-select" name="addMuteReason" id="addMuteReason" data-custom="#addMuteReasonCustomBlock" required>
+								<option value="-1" selected="" disabled="">- Выберите причину -</option>
+								<?php
+									if ($data['SettingsData']['mute.reasons']['Data']) {
+										foreach ($data['SettingsData']['mute.reasons']['Data'] as $key => $reason) {
+											echo '<option value="'. $key .'">'. $reason .'</option>';
+										}
+									}
+								?>
+								<option value="-2">- Указать другую причину -</option>
+							</select>
+						</div>
+						<div class="form-group" id="addMuteReasonCustomBlock" style="display: none;">
+							<label for="addMuteReasonCustom">Кастомная причина:</label>
+							<input type="text" class="form-control" name="addMuteReasonCustom" id="addMuteReasonCustom">
+						</div>
+
+						<div class="form-group">
+							<label for="addMuteExpired">Срок мута: </label>
+							<select class="form-control bfp-select" name="addMuteExpired" id="addMuteExpired" required>
+								<option value="-1" selected="" disabled="">- Выберите срок -</option>
+								<?php
+									if ($data['SettingsData']['blocks.times']['Name']) {
+										foreach ($data['SettingsData']['blocks.times']['Name'] as $key => $length) {
+											echo '<option value="'. $key .'">'. $length .'</option>';
+										}
+									}
+								?>
+							</select>
+						</div>
+
+						<input type="submit" name="addMuteSubmit" id="addMuteSubmit" value="Добавить" class="btn btn-primary" style="margin: 0;">
+					</form>
+				</div>
+			</div>
+		<?php 
+			endif; 
+			if ($data['UserData']['Flags']['full']):
+		?>
+			<div class="col-md-6 col-12">
+				<div class="block card">
+					<div class="block-header">
+						<strong>Добавить данные для блокировки</strong> <i class="fas fa-database right-icon"></i>
+					</div>
+
+					<form id="addData" class="bfp-butt" method="post" action="">
+						<div class="form-group">
+							<label for="addDataType">Тип добавляемых данных: </label>
+							<select class="form-control bfp-select" name="addDataType" id="addDataType">
+								<option value="-1" selected="" disabled="">- Выберите тип данных -</option>
+								<?php
+									if ($data['types']) {
+										foreach ($data['types'] as $type => $name) {
+											echo '<option value="'. $type .'" data-source="'. $data['SettingsData'][$type]['Source'] .'">'. $name .'</option>';
+										}
+									}
+								?>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label for="addDataValue">Данные (Новое значение пишется через ";"):</label>
+							<textarea name="addDataValue" id="addDataValue" class="dark-sroll" style="width: 100%; height: 150px; resize: auto; margin: 0;"></textarea>
+						</div>
+
+						<input type="submit" name="addDataSubmit" id="addDataSubmit" value="Сохранить" class="btn btn-primary" style="margin: 0;">
+					</form>
+				</div>
+
+				<script type="text/javascript">
+					document.addEventListener("DOMContentLoaded", function(event) { 
+						$(document).ready(function() {
+							$('#addDataType').change(function() {
+								$('#addDataValue').val( $(this).find('option:selected').data('source') );
+							});
+						});
+					});
+				</script>
+			</div>
+		<?php endif; ?>
+
+		</div>
+	</div>
+</section>

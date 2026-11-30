@@ -1,0 +1,45 @@
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Распределение рангов</strong> <i class="fas fa-chart-bar right-icon"></i></i>
+			</div>
+			<div class="container-ranks">
+
+				<select class="form-control bfp-select" onchange="window.location.href = '/stats/ranks/?server=' + this.value" style="float: none;">
+					<?php
+						foreach ($data['Servers'] as $key => $server) {
+							echo '<option value="'. $key .'" '. ($data['SelectServer'] != $key ? null : 'selected') .'>'. $server['server_name'] .'</option>';
+						}
+					?>
+				</select>
+
+				<div class="row">
+
+					<?php
+					if ($data['RanksDiff']) {
+						foreach ($data['RanksDiff'] as $rank) {
+							echo '<div class="col-4 col-sm-2">
+									<img class="rank-img" src="/assets/images/ranks/r_'. $data['Servers'][$data['SelectServer']]['settings_rank_id'] .'/'. $rank['rank'] .'.svg">
+								</div>
+								<div class="col-8 col-sm-10">
+									<div class="progress">
+										<div class="progress-bar progress-bar-striped bg-danger" role="progressbar" style="width: '. $rank['percent'] .'%; overflow: initial;">
+											<span>'. sprintf("%01.2f", $rank['percent']) .'%</span>
+										</div>
+									</div>
+								</div>';
+						}
+					}
+					else {
+						echo '<div class="col-12 text-center">На сервере еще никто не играл!</div>';
+					}
+					?>
+
+				</div>
+			</div>
+		</div>
+
+	</div>
+</section>

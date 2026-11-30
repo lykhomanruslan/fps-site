@@ -1,0 +1,136 @@
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Статистика игроков</strong> <i class="fas fa-users right-icon"></i>
+			</div>
+			<div class="table-responsive" id="players_stats">
+				
+				<select class="form-control bfp-select" onchange="window.location.href = this.value" style="float: none; margin-bottom: 1em;">
+					<?php
+						foreach ($data['Servers'] as $key => $server) {
+							echo '<option value="/stats/?server='. $key .'" '. ($data['SelectServer'] != $key ? null : 'selected') .'>'. $server['server_name'] .'</option>';
+						}
+					?>
+				</select>
+
+				<table class="table table-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 2%;"><i class="fas fa-sort-numeric-down"></i></th>
+							<th style="width: 2%;"><i class="fas fa-user"></i></th>
+							<th style="width: 16%; text-align: left;">Игрок</th>
+							<th style="width: 6%;" data-toggle="tooltip" data-placement="top" title="Страна"><i class="fas fa-globe-europe"></i></th>
+							<th style="width: 10%;" data-toggle="tooltip" data-placement="top" title="Звание"><i class="fas fa-angle-double-down"></i></th>
+
+							<?php 
+								$items = [
+									['10', 'Опыт', 'fa-star'],
+									['12', 'Убийства', 'fa-crosshairs'],
+									['10', 'Смерти', 'fa-skull-crossbones'],
+									['8', 'K/D', 'fa-tachometer-alt'],
+									['15', 'Процент побед', 'fa-trophy'],
+									['15', 'Время игры', 'fa-stopwatch']
+								];
+								
+								foreach ($items as $key => $item) {
+									// $data['sortOrder']
+									echo '<th style="width: '. $item[0] .'%;" data-toggle="tooltip" data-placement="top" title="'. $item[1] .'">
+											'. ($data['sortOrder'] == $key ? 
+													'<a href="/stats/?server='. $data['SelectServer'] .'&order='. $key .'&by='. ($data['sortBy'] == 0 ? 1 : 0) .'">
+														<span style="position: relative; top: -15px; left: -8px;">
+															<i class="fas fa-sort-up" style="position: absolute; opacity: '. $data['sortBy'] .'.5;"></i>
+															<i class="fas fa-sort-down" style="position: absolute; opacity: '. ($data['sortBy'] == 0 ? 1 : 0) .'.5;"></i>
+														</span>
+														<i class="fas '. $item[2] .'"></i>
+													</a>' 
+													: 
+													'<a style="color: #ccc !important;" href="/stats/?server='. $data['SelectServer'] .'&order='. $key .'&by=0"><i class="fas '. $item[2] .'"></i></a>') .'
+										</th>';
+								}
+
+								/*
+									<th style="width: 6%;"><i class="fas fa-globe-europe"></i> Страна</th>
+									<th style="width: 10%;"><i class="fas fa-angle-double-down"></i> Звание</th>
+									<th style="width: 10%;"><i class="fas fa-star"></i> Опыт</th>
+									<th style="width: 12%;"><i class="fas fa-crosshairs"></i> Убийства</th>
+									<th style="width: 10%;"><i class="fas fa-skull-crossbones"></i> Смерти</th>
+									<th style="width: 8%;"><i class="fas fa-tachometer-alt"></i> K/D</th>
+									<th style="width: 15%;"><i class="fas fa-trophy"></i> Процент побед</th>
+									<th style="width: 15%;"><i class="fas fa-stopwatch"></i> Время игры</th>
+								*/ 
+							?>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['AllStats']) {
+								foreach ($data['AllStats'] as $player) {
+									echo '<tr>
+											<td>'. $player['position'] .'</td>
+											<td>
+												<a href="/player/'. $player['account_id'] .'?server='. $data['SelectServer'] .'">
+													<img '. ($player['avatar'] ? 'src="'. $player['avatar'] .'"' : 'data-player="'. $player['account_id'] .'"') .' style="border-radius: 50%; width: 20px;">
+												</a>
+											</td>
+											<td class="text-left"><a href="/player/'. $player['account_id'] .'?server='. $data['SelectServer'] .'">'. $player['nickname'] .'</a></td>
+											<td><img src="/assets/images/flags/'. $player['country'] .'.png" alt="'. $player['country'] .'" style="width: 20px;"></td>
+											<td>
+												<img class="rank-img" src="/assets/images/ranks/r_'. $data['Servers'][$data['SelectServer']]['settings_rank_id'] .'/'. $player['rank'] .'.svg" alt="lvl '. $player['rank'] .'">
+											</td>
+											<td>'. $player['points'] .'</td>
+											<td>'. $player['kills'] .'</td>
+											<td>'. $player['deaths'] .'</td>
+											<td>'. $player['kdr'] .'</td>
+											<td>'. $player['win_rate'] .'</td>
+											<td>'. $player['playtime'] .' ч.</td>
+										</tr>';
+								}
+							}
+							else {
+								echo '<tr><td class="text-center" colspan="11">Нет игроков</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['AllStats_Pagination']) { echo $data['AllStats_Pagination']['View']; } ?>
+			</ul>
+		</div>
+
+	</div>
+</section>
+
+<section class="no-padding-top no-padding-bottom">
+	<div class="container-fluid">
+		<div class="row">
+
+			<div class="col-md-6 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-heartbeat"></i></div>
+						<strong>Активные игроки сервера</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['AllStatsPlayersCount']?></div>
+				</div>
+			</div>
+
+			<div class="col-md-6 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-user-friends"></i></div>
+						<strong>Всего игроков</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['AllPlayersCount']?></div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<!-- data-player="account_id" -->
+<script src="/assets/js/players_avatar.js"></script>

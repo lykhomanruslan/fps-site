@@ -1,0 +1,513 @@
+<?php
+	if ($data['PlayerStatsData']):
+?>
+<div class="block card">
+	<div class="block-header">
+		<strong>Статистика </strong> <i class="fas fa-chart-pie right-icon"></i>
+	</div>
+	<div class="row">
+		<div class="col-md-12">
+			<select style="margin-bottom: 1em;" class="form-control bfp-select" onchange="window.location.href = this.value">
+				<?php
+					foreach ($data['PlayerStatsData']['Servers'] as $key => $server) {
+						echo '<option value="/'. $data['Route'] .'/?v=stats&server='. $key .'" '. ($data['PlayerStatsData']['SelectedServer'] != $key ? null : 'selected') .'>'. $server['server_name'] .'</option>';
+					}
+				?>
+			</select>
+		</div>
+
+		<div class="col-md-8">
+			<div class="table-responsive" id="main_stats">
+				<style type="text/css">
+					.table td, .table th {
+						padding: 0.65rem;
+					}
+				</style>
+				<table class="table alt table-border table-dark td-center">
+					<tbody>
+						<tr>
+							<th style="width: 50%;">Страна:</th>
+							<td style="width: 50%;">
+								<img src="/assets/images/flags/<?=$data['PlayerStatsData']['Stats']['country'];?>.png" alt="<?=$data['PlayerStatsData']['Stats']['country'];?>" style="width: 20px; margin-top: -3px;"> <?=$data['PlayerStatsData']['Stats']['country'];?>
+							</td>
+						</tr>
+						<tr>
+							<th>Звание:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['rank_name'];?></td>
+						</tr>
+						<tr>
+							<th>Опыт:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['points'];?></td>
+						</tr>
+						<tr>
+							<th>Убийств:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['kills'];?></td>
+						</tr>
+						<tr>
+							<th>Смертей:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['deaths'];?></td>
+						</tr>
+						<tr>
+							<th>Ассистов:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['assists'];?></td>
+						</tr>
+						<tr>
+							<th>KDR:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['kdr'];?></td>
+						</tr>
+						<tr>
+							<th>Убийств в голову:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['headshots'];?> (<?=$data['PlayerStatsData']['Stats']['headshots_rate'];?>%)</td>
+						</tr>
+						<tr>
+							<th>Попаданий:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['shots_rate'];?>% (<?=$data['PlayerStatsData']['Stats']['hits'];?> / <?=$data['PlayerStatsData']['Stats']['shoots'];?>)</td>
+						</tr>
+						<tr>
+							<th>Побед:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['win_rate'];?>% (<?=$data['PlayerStatsData']['Stats']['round_win'];?> / <?=$data['PlayerStatsData']['Stats']['round_win'] + $data['PlayerStatsData']['Stats']['round_lose'];?>)</td>
+						</tr>
+						<tr>
+							<th>Наигранное время:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['playtime'];?> ч.</td>
+						</tr>
+						<tr>
+							<th>Последнее посещение:</th>
+							<td><?=$data['PlayerStatsData']['Stats']['lastconnect'];?> ч.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="col-md-4" id="hit_player">
+			<div class="hit_bg_block">
+				<script type="text/javascript">
+					document.addEventListener("DOMContentLoaded", function(event) { 
+						$(document).ready(function() {
+							if ($(window).width() < 762) {
+								$('#hit_player').hide();
+							}
+							else {
+								$('#hit_player img.back').css("height", $('#main_stats table').height() + "px");
+
+								$('.hit_player img').hover(function() {
+									var curObj = $(this);
+									setTimeout(function() {
+										var stickID = curObj.parent('div').attr('aria-describedby');
+
+										if (!!stickID) {
+											var imgPos = curObj.position();
+
+											stickID = $('#' + stickID);
+											stickID.css('top', imgPos.top + 'px');
+											stickID.css('left', (imgPos.left + 25) + 'px');
+										}
+									}, 0003);
+								});
+							}
+						});
+					});
+				</script>
+				<img class="back" src="/assets/images/hits/back.jpg" alt="Hit background">
+				<div class="hit_player">
+					<div data-toggle="tooltip" data-placement="top" title data-original-title="Голова: <?=$data['PlayerStatsData']['Stats']['hits_head'];?>">
+						<img class="hit_head" src="/assets/images/hits/head.png" alt="head">
+					</div>
+					<div data-toggle="tooltip" data-placement="top" title data-original-title="Шея: <?=$data['PlayerStatsData']['Stats']['hits_neck'];?>">
+						<img class="hit_neck" src="/assets/images/hits/neck.png" alt="neck">
+					</div>
+					<div data-toggle="tooltip" data-placement="top" title data-original-title="Левая рука: <?=$data['PlayerStatsData']['Stats']['hits_left_arm'];?>">
+						<img class="hit_right_arm" src="/assets/images/hits/right_arm.png" alt="left_arm">
+					</div>
+					<div data-toggle="tooltip" data-placement="top" title data-original-title="Правая рука: <?=$data['PlayerStatsData']['Stats']['hits_right_arm'];?>">
+						<img class="hit_left_arm" src="/assets/images/hits/left_arm.png" alt="right_arm">
+					</div>
+					<div data-toggle="tooltip" data-placement="top" title data-original-title="Левая нога: <?=$data['PlayerStatsData']['Stats']['hits_left_leg'];?>">
+						<img class="hit_right_leg" src="/assets/images/hits/right_leg.png" alt="left_leg">
+					</div>
+					<div data-toggle="tooltip" data-placement="top" title data-original-title="Правая нога: <?=$data['PlayerStatsData']['Stats']['hits_right_leg'];?>">
+						<img class="hit_left_leg" src="/assets/images/hits/left_leg.png" alt="right_leg">
+					</div>
+					<div data-toggle="tooltip" data-placement="top" title data-original-title="Живот: <?=$data['PlayerStatsData']['Stats']['hits_stomach'];?>">
+						<img class="hit_belly" src="/assets/images/hits/belly.png" alt="belly">
+					</div>
+					<div data-toggle="tooltip" data-placement="top" title data-original-title="Грудь: <?=$data['PlayerStatsData']['Stats']['hits_chest'];?>">
+						<img class="hit_chest" src="/assets/images/hits/chest.png" alt="chest">
+					</div>
+				</div>
+				<div id="icon_rank">
+					<img class="rank-img" src="/assets/images/ranks/r_<?=$data['PlayerStatsData']['Stats']['settings_rank_id'];?>/<?=$data['PlayerStatsData']['Stats']['rank'];?>.svg" alt="lvl <?=$data['PlayerStatsData']['Stats']['rank'];?>">
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-md-5 first-row">
+			<div class="profile-items-head">Статистика по оружию</div>
+			<div class="profile-items-body dark-sroll">
+				<div class="i-container i-weapons">
+					<?php
+						if ($data['PlayerStatsData']['Weapons']) {
+							foreach ($data['PlayerStatsData']['Weapons'] as $key => $weapon) {
+								echo '<div class="i-content" data-toggle="collapse" aria-controls="collapse_weapons_'. $key .'" data-target="#collapse_weapons_'. $key .'" aria-expanded="false">
+										<img src="/assets/images/weapons/weapon_'. $weapon['weapon'] .'.svg" alt="weapon_'. $weapon['weapon'] .'">
+										<span><b>'. $weapon['kills'] .'</b> убийств</span>
+									</div>
+									<div id="collapse_weapons_'. $key .'" class="collapse">
+										<div>Убийств в голову: <span class="text-right"><b>'. $weapon['headshots'] .'</b></span></div>
+										<div>Выстрелов: <span class="text-right"><b>'. $weapon['shoots'] .'</b></span></div>
+										<div style="margin: 0.1em 0;"><b>Попаданий в:</b></div>
+										<div>голову: <span class="text-right"><b>'. $weapon['hits_head'] .'</b></span></div>
+										<div>шею: <span class="text-right"><b>'. $weapon['hits_neck'] .'</b></span></div>
+										<div>грудь: <span class="text-right"><b>'. $weapon['hits_chest'] .'</b></span></div>
+										<div>живот: <span class="text-right"><b>'. $weapon['hits_stomach'] .'</b></span></div>
+										<div>левую руку: <span class="text-right"><b>'. $weapon['hits_left_arm'] .'</b></span></div>
+										<div>правую руку: <span class="text-right"><b>'. $weapon['hits_right_arm'] .'</b></span></div>
+										<div>левую ногу: <span class="text-right"><b>'. $weapon['hits_left_leg'] .'</b></span></div>
+										<div>правую ногу: <span class="text-right"><b>'. $weapon['hits_right_leg'] .'</b></span></div>
+									</div>';
+							}
+						}
+						else {
+							echo '<div class="text-center">Нет статистки по оружию</div>';
+						}
+					?>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-md-7">
+			<div class="profile-items-head">Статистика по картам</div>
+			<div class="profile-items-body dark-sroll">
+				<div class="i-container i-maps">
+					<?php
+						if ($data['PlayerStatsData']['Maps']) {
+							foreach ($data['PlayerStatsData']['Maps'] as $key => $map) {
+								echo '<div class="i-content row" data-toggle="collapse" aria-controls="collapse_maps_'. $key .'" data-target="#collapse_maps_'. $key .'" aria-expanded="false">
+										<div class="col-6 col-md-4">
+											<div class="maps-img-container"><img src="'. $map['map_img'] .'" alt="'. $map['name_map'] .' image"></div>
+										</div>
+										<div class="col-6 col-md-8 text-right">
+											<span>'. $map['name_map'] .'</span>
+											<span><b>'. $map['wins'] .'</b> побед</span>
+										</div>
+									</div>
+									<div id="collapse_maps_'. $key .'" class="collapse">
+										<div>Всего сыграно: <span class="float-right"><b>'. $map['countplays'] .'</b></span></div>
+										<div>Убийств: <span class="float-right"><b>'. $map['kills'] .'</b></span></div>
+										<div>Смертей: <span class="float-right"><b>'. $map['deaths'] .'</b></span></div>
+										<div>Ассистов: <span class="float-right"><b>'. $map['assists'] .'</b></span></div>
+										<div>Всего раундов сыграно: <span class="float-right"><b>'. $map['rounds_overall'] .'</b></span></div>
+										<div>Побед за T: <span class="float-right"><b>'. $map['rounds_t'] .'</b></span></div>
+										<div>Побед за CT: <span class="float-right"><b>'. $map['rounds_ct'] .'</b></span></div>
+										<div>Бомб установлено: <span class="float-right"><b>'. $map['bomb_planted'] .'</b></span></div>
+										<div>Бомб разминировано: <span class="float-right"><b>'. $map['bomb_defused'] .'</b></span></div>
+										<div>Наигранное время: <span class="float-right"><b>'. round($map['playtime'] / 3600, 2) .' ч.</b></span></div>
+									</div>';
+							}
+						}
+						else {
+							echo '<div class="text-center">Нет статистки по картам</div>';
+						}
+					?>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+</div>
+
+<div class="left-container">
+	<div class="block card">
+		<canvas id="chartStatsPlayer" style="width: 250px !important; height: 250px !important; margin: -1em auto;"></canvas>
+		<script type="text/javascript">
+			document.addEventListener("DOMContentLoaded", function(event) { 
+				$(document).ready(function() {
+
+					new Chart($('#chartStatsPlayer'), {
+						type: 'radar',
+						options: {
+							scale: {
+								gridLines: {
+									color: '#26292e'
+								},
+								ticks: {
+									display: false,
+									beginAtZero: !0,
+									min: 0,
+									max: 105,
+									stepSize: 21,
+									color: '#8a8d93',
+									showLabelBackdrop: false
+								},
+								pointLabels: {
+									display: true,
+									fontSize: 12
+								}
+							},
+							legend: {
+								display: false,
+								position: 'bottom',
+								labels:{
+									fontColor:"#8a8d93", 
+									fontSize: 16
+								}
+							},
+							tooltips: {
+								// enabled: false
+								mode: 'label',
+								callbacks: {
+									label: function(tooltipItem, data) {
+										let viewData;
+										switch(tooltipItem.index) {
+											case 0: viewData = 'Соотношение убийств к смертям: <?=$data['PlayerStatsData']['Stats']['kdr'];?> (<?=$data['PlayerStatsData']['RadarChart']['ProcentKDR'];?>%)';
+												break;
+											case 1: viewData = 'Убийств в голову: <?=$data['PlayerStatsData']['Stats']['headshots'];?> из <?=$data['PlayerStatsData']['Stats']['kills'];?> (<?=$data['PlayerStatsData']['Stats']['headshots_rate'];?>%)';
+												break;
+											case 2: viewData = 'Точность стрельбы: <?=$data['PlayerStatsData']['Stats']['hits'];?> из <?=$data['PlayerStatsData']['Stats']['shoots'];?> (<?=$data['PlayerStatsData']['Stats']['shots_rate'];?>%)';
+												break;
+											case 3: viewData = 'Количество выигранных раундов: <?=$data['PlayerStatsData']['Stats']['round_win'];?> из <?=$data['PlayerStatsData']['Stats']['round_win'] + $data['PlayerStatsData']['Stats']['round_lose'];?> (<?=$data['PlayerStatsData']['Stats']['win_rate'];?>%)';
+												break;
+											case 4: viewData = 'Выстрелов на одно убийство: <?=$data['PlayerStatsData']['Stats']['kills'];?> из <?=$data['PlayerStatsData']['Stats']['hits'];?> (<?=($killRate = $data['PlayerStatsData']['Stats']['hits'] ? round($data['PlayerStatsData']['Stats']['kills'] / $data['PlayerStatsData']['Stats']['hits'] * 100, 2) : 0);?>%)';
+												break;
+										}
+										return  viewData;
+									}
+								}
+							},
+							// hover: {mode: null},
+						},
+						data: {
+							labels: [
+								["KDR"], 
+								["HSR"], 
+								["HR"], 
+								["WR"],
+								["SKR"]
+							],
+							datasets: [
+								{
+									label: "Текущий игрок",
+									backgroundColor: "rgba(222, 94, 96, 0.5)",
+									borderColor: "rgba(165, 167, 171, 0.5)",
+									borderWidth: 1,
+									pointBackgroundColor: "#fff",
+									pointBorderColor: "#ccc",
+									pointHoverBackgroundColor: "rgba(165, 167, 171, 1)",
+									pointHoverBorderColor: "rgba(165, 167, 171, 1)",
+									data: [
+										<?=$data['PlayerStatsData']['RadarChart']['ProcentKDR'];?>,
+										<?=$data['PlayerStatsData']['Stats']['headshots_rate'];?>,
+										<?=$data['PlayerStatsData']['Stats']['shots_rate'];?>,
+										<?=$data['PlayerStatsData']['Stats']['win_rate'];?>,
+										<?=$killRate;?>
+									],
+									parsing: {
+										display: false
+									}
+								}
+							]
+						}
+					});
+					
+				});
+			});
+		</script>
+	</div>
+</div>
+<?php 
+	endif; 
+?>
+
+<?php if (!empty(FACEIT_API_KEY)): ?>
+<div class="left-container" id="faceit_data" data-faceit-steamid="<?=$data['PlayerProfile']['steamid64'];?>">
+	<div class="block card">
+		<div class="block-header">
+			<strong>Faceit</strong> 
+			<a target="_blank" href="#" style="width: 30px; float: right;">
+				<img src="/assets/images/faceit/faceit-logo.svg" alt="Faceit Logo">
+			</a>
+		</div>
+		<div class="row text-center"></div>
+	</div>
+
+	<script src="/assets/js/faceit_stats.js"></script>
+</div>
+<?php endif; ?>
+
+<?php
+	if ($data['PlayerStatsData']):
+?>
+
+<?php if ($data['PlayerStatsData']['UnusualKills']): ?>
+<div class="row left-container" id="unusualkills_score">
+	<div class="col-xl-6 col-lg-12 col-md-6">
+		<div class="statistic-block block card">
+			<div class="progress-details d-flex align-items-center justify-content-between">
+				<div class="title">
+					<div class="icon"><i class="fas fa-tachometer-alt"></i></div><strong>Первых убийств</strong>
+				</div>
+				<div class="number dashtext-3"><?=$data['PlayerStatsData']['UnusualKills']['op'];?></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-xl-6 col-lg-12 col-md-6">
+		<div class="statistic-block block card">
+			<div class="progress-details d-flex align-items-center justify-content-between">
+				<div class="title">
+					<div class="icon"><i class="fas fa-long-arrow-alt-right"></i><i style="margin-left: -6px; transform: rotate(52deg);
+						-moz-transform: transform: rotate(52deg);
+						-ms-transform: transform: rotate(52deg);
+						-webkit-transform: transform: rotate(52deg);
+						-o-transform: transform: rotate(52deg);" class="fas fa-slash"></i></div><strong>Убийств прострелом</strong>
+				</div>
+				<div class="number dashtext-3"><?=$data['PlayerStatsData']['UnusualKills']['penetrated'];?></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-xl-6 col-lg-12 col-md-6">
+		<div class="statistic-block block card">
+			<div class="progress-details d-flex align-items-center justify-content-between">
+				<div class="title">
+					<div class="icon"><i class="fas fa-crosshairs"></i><i style="margin-left: -21px;" class="fas fa-slash"></i></div><strong>Убийств без прицела</strong>
+				</div>
+				<div class="number dashtext-3"><?=$data['PlayerStatsData']['UnusualKills']['no_scope'];?></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-xl-6 col-lg-12 col-md-6">
+		<div class="statistic-block block card">
+			<div class="progress-details d-flex align-items-center justify-content-between">
+				<div class="title">
+					<div class="icon"><i class="fas fa-running"></i></div><strong>Убийств на бегу</strong>
+				</div>
+				<div class="number dashtext-3"><?=$data['PlayerStatsData']['UnusualKills']['run'];?></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-xl-6 col-lg-12 col-md-6">
+		<div class="statistic-block block card">
+			<div class="progress-details d-flex align-items-center justify-content-between">
+				<div class="title">
+					<div class="icon"><i class="fas fa-eye-slash"></i></div><strong>Убийств слепым</strong>
+				</div>
+				<div class="number dashtext-3"><?=$data['PlayerStatsData']['UnusualKills']['flash'];?></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-xl-6 col-lg-12 col-md-6">
+		<div class="statistic-block block card">
+			<div class="progress-details d-flex align-items-center justify-content-between">
+				<div class="title">
+					<div class="icon"><i class="fas fa-child" style="margin-left: 8px; position: relative; top: -10px;"></i>
+						<i style="margin-left: -24px;
+							position: relative;
+							top: 12px;
+							transform: rotate(-37.5deg);
+							-moz-transform: transform: rotate(-37.5deg);
+							-ms-transform: transform: rotate(-37.5deg);
+							-webkit-transform: transform: rotate(-37.5deg);
+							-o-transform: transform: rotate(-37.5deg);" class="fas fa-slash"></i></div><strong>Убийств в прыжке</strong>
+				</div>
+				<div class="number dashtext-3"><?=$data['PlayerStatsData']['UnusualKills']['jump'];?></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-xl-6 col-lg-12 col-md-6">
+		<div class="statistic-block block card">
+			<div class="progress-details d-flex align-items-center justify-content-between">
+				<div class="title">
+					<div class="icon"><i class="fas fa-smog"></i></div><strong>Убийств в дым</strong>
+				</div>
+				<div class="number dashtext-3"><?=$data['PlayerStatsData']['UnusualKills']['smoke'];?></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-xl-6 col-lg-12 col-md-6">
+		<div class="statistic-block block card">
+			<div class="progress-details d-flex align-items-center justify-content-between">
+				<div class="title">
+					<div class="icon"><i class="fas fa-share"></i></div><strong>Убийств с разворота</strong>
+				</div>
+				<div class="number dashtext-3"><?=$data['PlayerStatsData']['UnusualKills']['whirl'];?></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-xl-6 col-lg-12 col-md-6">
+		<div class="statistic-block block card">
+			<div class="progress-details d-flex align-items-center justify-content-between">
+				<div class="title">
+					<div class="icon"><i class="fas fa-hand-middle-finger"></i></div><strong>Убийств последним патроном</strong>
+				</div>
+				<div class="number dashtext-3"><?=$data['PlayerStatsData']['UnusualKills']['last_clip'];?></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-xl-6 col-lg-12 col-md-6">
+		<div class="statistic-block block card">
+			<div class="progress-details d-flex align-items-center justify-content-between">
+				<div class="title">
+					<div class="icon"><i class="fas fa-tasks"></i></div><strong>Максимум убийств за раунд</strong>
+				</div>
+				<div class="number dashtext-3"><?=$data['PlayerStatsData']['Stats']['round_max_kills'];?></div>
+			</div>
+		</div>
+	</div>
+</div>
+<?php endif; ?>
+
+<div class="block card">
+	<div class="block-header">
+		<strong>Позиция на сервере</strong> <i class="fas fa-list-ol right-icon"></i>
+	</div>
+	<div class="table-responsive"> 
+		<table class="table table-main-border table-dark text-center">
+			<thead>
+				<tr>
+					<th style="width: 15%;"><i class="fas fa-sort-numeric-down"></i> Место</th>
+					<th style="width: 45%;"><i class="fas fa-user"></i> Игрок</th>
+					<th style="width: 20%;"><i class="fas fa-star"></i> Опыт</th>
+					<th style="width: 20%;"><i class="fas fa-angle-double-down"></i> Звание</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php
+					foreach ($data['PlayerStatsData']['PlayerPosition'] as $player) {
+						echo '<tr '. ($player['position'] == $data['PlayerStatsData']['Stats']['position'] ? 'style="background: #282b2f;"' : null) .'>
+								<td>'. $player['position'] .'</td>
+								<td><img data-player="'. $player['account_id'] .'" style="border-radius: 50%; width: 20px;"> <a href="/player/'. $player['account_id'] .'">'. $player['nickname'] . ($player['lastconnect'] == -1 ? ' (Заблокирован)' : '') .' </td>
+								<td>'. $player['points'] .'</td>
+								<td><img class="rank-img" src="/assets/images/ranks/r_'. $data['PlayerStatsData']['Stats']['settings_rank_id'] .'/'. $player['rank'] .'.svg" alt="lvl '. $player['rank'] .'"></td>
+							</tr>';
+					}
+				?>
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<?php
+	else:
+?>
+<div class="block-news card news-data-load">
+	<div class="card-body" style="height: 144px; text-align: center;">
+		<b style="line-height: 6em;"><i class="fas fa-exclamation-triangle"></i> Статистика игрока не найдена!</b>
+	</div>
+</div>
+<?php
+	endif;
+?>
+
+<!-- data-player="account_id" -->
+<script src="/assets/js/players_avatar.js"></script>
+<script src="/assets/vendor/chart.js/Chart.min.js"></script>

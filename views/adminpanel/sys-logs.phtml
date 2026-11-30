@@ -1,0 +1,104 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item"><a href="/adminpanel">Админ-панель</a></li>
+			<li class="breadcrumb-item"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Поиск</strong> <i class="fas fa-search right-icon"></i>
+			</div>
+			<form id="LogSearchForm" class="bfp-butt bfp-alt" method="get" action="">
+				<div class="input-group bfp-butt" id="chat_form">
+					<?php if ($data['SreachData']): ?>
+						<div class="input-group-append">
+							<button type="button" class="btn btn-primary" style="border-right: 2px solid #fff;" onclick="document.location = '/<?=App\Core\Route::getUrl();?>';" data-toggle="tooltip" data-placement="top" title="Верунться к списку">
+								<i class="fas fa-arrow-left"></i>
+							</button>
+						</div>
+					<?php endif; ?>
+					<input type="text" name="search" placeholder="Type / Message / Route / Date" class="form-control">
+					<div class="input-group-append">
+						<button type="submit" class="btn btn-primary">Поиск</button>
+					</div>
+				</div>
+			</form>
+		</div>
+
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Системные логи</strong> <i class="fas fa-book-medical right-icon"></i>
+			</div>
+			<div class="table-responsive">
+
+				<table class="table table-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 5%;"><i class="fas fa-sort-numeric-down-alt"></i></th>
+							<th style="width: 10%;"><i class="fas fa-exclamation-triangle"></i> Тип</th>
+							<th style="width: 45%; text-align: left;"><i class="fas fa-comment"></i> Сообщение</th>
+							<th style="width: 10%;"><i class="fas fa-ethernet"></i> IP</th>
+							<th style="width: 10%;"><i class="fas fa-route"></i> Маршрут</th>
+							<th style="width: 15%;"><i class="fas fa-clock"></i> Дата</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['Logs']) {
+								foreach ($data['Logs'] as $value) {
+									echo '<tr>
+										<td>'. $value['id'] .'</td>
+										<td>'. $value['alert_type'] .'</td>
+										<td class="text-left">'. $value['message'] .'</td>
+										<td>'. $value['ip'] .'</td>
+										<td title="'. $value['route'] .'">'. substr($value['route'], 0, 32) .'</td>
+										<td>'. date("d.m.Y H:i", $value['date']) .'</td>
+									</tr>';
+								}
+							}
+							else {
+								echo '<tr><td colspan="6" class="text-center">Нет логов</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['Logs_Pagination']) { echo $data['Logs_Pagination']['View']; } ?>
+			</ul>
+		</div>
+
+	</div>
+</section>
+
+<section class="no-padding-top no-padding-bottom">
+	<div class="container-fluid">
+		<div class="row">
+
+			<div class="col-md-12 col-lg-12">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-archive"></i></div>
+						<strong>Всего логов</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['LogsCountAll'];?></div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>

@@ -1,0 +1,118 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item"><a href="/adminpanel">Админ-панель</a></li>
+			<li class="breadcrumb-item"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Поиск</strong> <i class="fas fa-search right-icon"></i>
+			</div>
+			<form id="LogSearchForm" class="bfp-butt bfp-alt" method="get" action="">
+				<div class="input-group bfp-butt" id="chat_form">
+					<?php if ($data['SreachData']): ?>
+						<div class="input-group-append">
+							<button type="button" class="btn btn-primary" style="border-right: 2px solid #fff;" onclick="document.location = '/<?=App\Core\Route::getUrl();?>';" data-toggle="tooltip" data-placement="top" title="Верунться к списку">
+								<i class="fas fa-arrow-left"></i>
+							</button>
+						</div>
+					<?php endif; ?>
+					
+					<div class="input-group-append">
+						<select class="form-control bfp-select" name="type">
+							<option value="0">Любой вид SteamID / Ссылка на профиль Steam</option>
+							<option value="1">Более конкретные данные</option>
+						</select>
+					</div>
+
+					<input type="text" name="search" placeholder="Данный игрока" class="form-control">
+					<div class="input-group-append">
+						<button type="submit" class="btn btn-primary">Поиск</button>
+					</div>
+				</div>
+			</form>
+		</div>
+
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>База подключений игроков</strong> <i class="fas fa-user right-icon"></i>
+			</div>
+			<div class="table-responsive">
+
+				<table class="table table-main-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 5%;"><i class="fas fa-user"></i></th>
+							<th style="width: 20%; text-align: left;">Игрок</th>
+							<th style="width: 20%; text-align: left;"><i class="fas fa-server"></i> Сервер</th>
+							<?php if ($data['UserData'] && $data['UserData']['Flags']['full']): ?>
+								<th style="width: 10%;"><i class="fas fa-ethernet"></i> IP-адрес</th>
+							<?php endif; ?>
+							<th style="width: 15%;"><i class="far fa-calendar-alt"></i> Подключение</th>
+							<th style="width: 15%;"><i class="fas fa-stopwatch"></i> Время сессии</th>
+							<!-- <th style="width: 15%;"><i class="fas fa-stopwatch"></i> Общее наиг. время</th> -->
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['Users']) {
+								foreach ($data['Users'] as $user) {
+									echo '<tr>
+										<td><a href="/adminpanel/user/'. $user['account_id'] .'"><img data-player="'. $user['account_id'] .'" style="border-radius: 50%; width: 20px;"></a></td>
+										<td class="text-left"><a href="/adminpanel/user/'. $user['account_id'] .'">'. $user['nickname'] .'</a></td>
+										<td class="text-left">'. $user['server'] .'</td>
+										'. ($data['UserData'] && $data['UserData']['Flags']['full'] ? '<td>'. $user['ip'] .'</td>' : '') .'
+										<td>'. date("d.m.Y H:i", $user['date']) .'</td>
+										<td>'. round($user['session_time'] / 3600, 2) .' ч.</td>
+									</tr>'; // <td>'. round($user['all_played_time'] / 3600, 2) .' ч.</td>
+								}
+							}
+							else {
+								echo '<tr><td colspan="7" class="text-center">Нет игроков</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+
+				<ul class="pagination pagination-center">
+					<?php if ($data['Users_Pagination']) { echo $data['Users_Pagination']['View']; } ?>
+				</ul>
+			</div>
+		</div>
+
+	</div>
+</section>
+
+<section class="no-padding-top no-padding-bottom">
+	<div class="container-fluid">
+		<div class="row">
+
+			<div class="col-md-12 col-lg-12">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-archive"></i></div>
+						<strong>Всего подключений в базе</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['UsersCount'];?></div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<!-- data-player="account_id" -->
+<script src="/assets/js/players_avatar.js"></script>

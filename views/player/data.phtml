@@ -1,0 +1,151 @@
+<div class="block card left-container">
+	<div class="block-header">
+		<strong>Персональный баланс: <?=$data['UserData']['balance']?> <i class="fas fa-coins"></i></p></strong>
+	</div>
+	<nav>
+		<ul class="square-buttons">
+			<li data-toggle="modal" data-target="#balanceModal">
+				<a data-toggle="tooltip" data-placement="top" title="Пополнить баланс">
+					<span><i class="fas fa-donate"></i></span>
+				</a>
+			</li>
+			<li>
+				<a href="/store" data-toggle="tooltip" data-placement="top" title="Купить привилегию">
+					<span><i class="fas fa-shopping-cart"></i></span>
+				</a>
+			</li>
+			<!-- <li>
+				<a href="#" data-toggle="tooltip" data-placement="top" title="Перевести на другой аккаунт">
+					<span><i class="fas fa-hand-holding-usd"></i></span>
+				</a>
+			</li> -->
+		</ul>
+	</nav>
+</div>
+<!-- <div class="block card left-container">
+	<nav>
+		<ul class="square-buttons">
+			<li style="display: block;">
+				<a href="/store" data-toggle="tooltip" data-placement="top" style="width: auto; height: auto;">
+					<span style="font-size: 1.4em;">
+						<i class="fas fa-shopping-cart"></i> Внутриигровой магазин
+					</span>
+				</a>
+			</li>
+		</ul>
+	</nav>
+</div> -->
+
+<div class="block card">
+	<div class="block-header">
+		<strong>Мои привилегии</strong> <i class="fas fa-crown right-icon"></i>
+	</div>
+	<div class="table-responsive"> 
+		<table class="table table-border table-dark text-center">
+			<thead>
+			<tr>
+				<th style="width: 30%;"><i class="fas fa-gem"></i> Привелегия</th>
+				<th style="width: 45%;"><i class="fas fa-server"></i> Сервер</th>
+				<th style="width: 25%;"><i class="fas fa-stopwatch"></i> Действительна</th>
+			</tr>
+			</thead>
+			<tbody>
+				<?php
+					if ($data['PlayerPayData']['Privilege']) {
+						foreach ($data['PlayerPayData']['Privilege'] as $privilege) {
+							echo '<tr class="servers-name">
+								<td>'. $privilege['privilege'] .'</td>
+								<td>'. $privilege['server'] .'</td>
+								<td>'. ($privilege['expired'] ? date("d.m.Y H:i", $privilege['expired']) : 'Навсегда') .'</td>
+							</tr>';
+						}
+					}
+					else {
+						echo '<tr><td class="text-center" colspan="3">Нет активных привилегий</td></tr>';
+					}
+				?>
+			</tbody>
+		</table>
+	</div>
+
+	<ul class="pagination pagination-center">
+		<?php if ($data['PlayerPayData']['Privilege_Pagination']) { echo $data['PlayerPayData']['Privilege_Pagination']['View']; } ?>
+	</ul>
+</div>
+
+<div class="block card">
+	<div class="block-header">
+		<strong>Мои предупреждения (варны)</strong> <i class="fas fa-bomb right-icon"></i>
+	</div>
+	<div class="table-responsive"> 
+		<table class="table table-border table-dark text-center">
+			<thead>
+			<tr>
+				<th style="width: 30%;"><i class="fas fa-exclamation-triangle"></i> Нарушение (Причина)</th>
+				<th style="width: 25%;"><i class="fas fa-stopwatch"></i> Дата окончания</th>
+			</tr>
+			</thead>
+			<tbody>
+				<?php
+					if ($data['PlayerPayData']['Warns']) {
+						foreach ($data['PlayerPayData']['Warns'] as $warn) {
+							echo '<tr>
+								<td>'. $warn['reason'] .'</td>
+								<td>'. ($warn['expires'] > 0 ? date("d.m.Y H:i", $warn['expires']) : ($warn['expires'] ? 'Истёк' : 'Навсегда')) .'</td>
+							</tr>';
+						}
+					}
+					else {
+						echo '<tr><td class="text-center" colspan="2">Нет предупреждений</td></tr>';
+					}
+				?>
+			</tbody>
+		</table>
+	</div>
+
+	<ul class="pagination pagination-center">
+		<?php if ($data['PlayerPayData']['Warns_Pagination']) { echo $data['PlayerPayData']['Warns_Pagination']['View']; } ?>
+	</ul>
+</div>
+
+<div class="block card" id="data_payment_history">
+	<div class="block-header">
+		<strong>История транзакций</strong> <i class="fas fa-history right-icon"></i>
+	</div>
+	<div class="table-responsive"> 
+		<table class="table table-border table-dark text-center">
+			<thead>
+				<tr>
+					<th style="width: 10%;"><i class="fas fa-fingerprint"></i> ID</th>
+					<th style="width: 50%;"><i class="fas fa-lightbulb"></i> Событие</th>
+					<th style="width: 15%;"><i class="fas fa-coins"></i> Сумма</th>
+					<th style="width: 25%;"><i class="fas fa-clock"></i> Дата</th>
+				</tr>
+			</thead>
+			<tbody>
+				<?php
+					if ($data['PlayerPayData']['PayLogs']) {
+						foreach ($data['PlayerPayData']['PayLogs'] as $log) {
+							echo '<tr>
+								<td>'. $log['id'] .'</td>
+								<td>'. $log['message'] .'</td>
+								<td>'. $log['pay_sum'] .' <i class="fas fa-coins"></i></p></td>
+								<td>'. date("d.m.Y H:i", $log['date']) .'</td>
+							</tr>';
+						}
+					}
+					else {
+						echo '<tr><td class="text-center" colspan="4">Нет транзакций</td></tr>';
+					}
+				?>
+			</tbody>
+		</table>
+	</div>
+
+	<ul class="pagination pagination-center">
+		<?php if ($data['PlayerPayData']['PayLogs_Pagination']) { echo $data['PlayerPayData']['PayLogs_Pagination']['View']; } ?>
+	</ul>
+</div>
+
+<!-- class="servers-name" -->
+<script src="/assets/js/servers_name.js"></script>

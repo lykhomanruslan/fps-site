@@ -1,0 +1,174 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item"><a href="/adminpanel">Админ-панель</a></li>
+			<li class="breadcrumb-item"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>График покупок</strong> <i class="fas fa-chart-area right-icon"></i>
+			</div>
+
+			<div class="row">
+				<div class="col-lg-7">
+
+					<canvas id="chartStatsShop"></canvas>
+					<script type="text/javascript">
+						document.addEventListener("DOMContentLoaded", function(event) { 
+							$(document).ready(function() {
+
+								new Chart($('#chartStatsShop'), {
+									type: 'line',
+									options: {
+										legend: {labels:{fontColor:"#777", fontSize: 10}},
+										scales: {
+											xAxes: [{
+												display: false,
+												gridLines: {
+													color: 'transparent'
+												}
+											}],
+											yAxes: [{
+												ticks: {
+													max: <?=$data['AllShopStats']['MaxSum'] + 25;?>,
+													min: 0
+												},
+												display: true,
+												gridLines: {
+													color: 'transparent'
+												}
+											}]
+										},
+									},
+									data: {
+										<?=$data['ShopStatsChart'];?>
+									}
+								});
+								
+							});
+						});
+					</script>
+				
+				</div>
+				<div class="col">
+
+					<div class="table-responsive">
+						<table class="table alt table-border table-dark td-center">
+							<tbody>
+								<tr>
+									<th style="width: 65%;">Данные за период:</th>
+									<td style="width: 35%;"><?='1 - '. date('d.m.Y', time());?></td>
+								</tr>
+								<tr>
+									<th>Количество покупок:</th>
+									<td><?=$data['AllShopStats']['Count'];?></td>
+								</tr>
+								<tr>
+									<th>Минимальная сумма:</th>
+									<td><?=$data['AllShopStats']['MinSum'];?> <b>RUB</b></td>
+								</tr>
+								<tr>
+									<th>Максимальная сумма:</th>
+									<td><?=$data['AllShopStats']['MaxSum'];?> <b>RUB</b></td>
+								</tr>
+								<tr>
+									<th>Общая сумма:</th>
+									<td><?=$data['AllShopStats']['SumAll'];?> <b>RUB</b></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>График пополнений</strong> <i class="fas fa-chart-area right-icon"></i>
+			</div>
+
+			<div class="row">
+				<div class="col-lg-7">
+
+					<canvas id="chartStatsBalance"></canvas>
+					<script type="text/javascript">
+						document.addEventListener("DOMContentLoaded", function(event) { 
+							$(document).ready(function() {
+
+								new Chart($('#chartStatsBalance'), {
+									type: 'line',
+									options: {
+										legend: {labels:{fontColor:"#777", fontSize: 12}},
+										scales: {
+											xAxes: [{
+												display: false,
+												gridLines: {
+													color: 'transparent'
+												}
+											}],
+											yAxes: [{
+												ticks: {
+													max: <?=$data['AllSystems']['MaxSum'] + 25;?>,
+													min: 0
+												},
+												display: true,
+												gridLines: {
+													color: 'transparent'
+												}
+											}]
+										},
+									},
+									data: {
+										<?=$data['MonthSumChart'];?>
+									}
+								});
+								
+							});
+						});
+					</script>
+				
+				</div>
+				<div class="col">
+
+					<div class="table-responsive">
+						<table class="table alt table-border table-dark td-center">
+							<tbody>
+								<tr>
+									<th style="width: 65%;">Данные за период:</th>
+									<td style="width: 35%;"><?='1 - '. date('d.m.Y', time());?></td>
+								</tr>
+								<tr>
+									<th>Количество пополнений:</th>
+									<td><?=$data['AllSystems']['Count'];?></td>
+								</tr>
+								<tr>
+									<th>Минимальная сумма:</th>
+									<td><?=$data['AllSystems']['MinSum'];?> <b>RUB</b></td>
+								</tr>
+								<tr>
+									<th>Максимальная сумма:</th>
+									<td><?=$data['AllSystems']['MaxSum'];?> <b>RUB</b></td>
+								</tr>
+								<tr>
+									<th>Общая сумма:</th>
+									<td><?=$data['AllSystems']['SumAll'];?> <b>RUB</b></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+	</div>
+</section>
+<script src="/assets/vendor/chart.js/Chart.min.js"></script>

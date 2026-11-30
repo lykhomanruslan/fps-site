@@ -1,0 +1,578 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item"><a href="/adminpanel">Админ-панель</a></li>
+			<li class="breadcrumb-item"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Поиск</strong> <i class="fas fa-search right-icon"></i>
+			</div>
+			<form id="LogSearchForm" class="bfp-butt bfp-alt" method="get" action="">
+				<div class="input-group bfp-butt" id="chat_form">
+					<?php if ($data['SreachData']): ?>
+						<div class="input-group-append">
+							<button type="button" class="btn btn-primary" style="border-right: 2px solid #fff;" onclick="document.location = '/<?=App\Core\Route::getUrl();?>';" data-toggle="tooltip" data-placement="top" title="Верунться к списку">
+								<i class="fas fa-arrow-left"></i>
+							</button>
+						</div>
+					<?php endif; ?>
+					
+					<div class="input-group-append">
+						<select class="form-control bfp-select" name="type">
+							<option value="0">Любой вид SteamID / Ссылка на профиль Steam</option>
+							<option value="1">Более конкретные данные</option>
+						</select>
+					</div>
+
+					<input type="text" name="search" placeholder="Данный игрока" class="form-control">
+					<div class="input-group-append">
+						<button type="submit" class="btn btn-primary">Поиск</button>
+					</div>
+				</div>
+			</form>
+		</div>
+
+	</div>
+</section>
+
+<section>
+	<div class="container-fluid">
+
+		<div class="block card">
+			<div class="block-header">
+				<strong>Активные администраторы</strong> <i class="fas fa-user-shield right-icon"></i>
+			</div>
+
+			<div class="row buttons_bar">
+				<?php if (!$data['ViewExpires']): ?>
+
+				<div class="col-md-6">
+					<a class="btn btn-outline-secondary btn-default" href="/adminpanel/admins?view=expired">
+						<i class="fas fa-user-times"></i> Истекшие администраторы
+					</a>
+				</div>
+				<div class="col-md-6">
+					<a class="btn btn-outline-secondary btn-default" data-toggle="modal" data-target="#addModal">
+						<i class="fas fa-plus"></i> Добавить администратора
+					</a>
+				</div>
+
+				<?php else: ?>
+
+				<div class="col-md-6">
+					<a class="btn btn-outline-secondary btn-default" href="/adminpanel/admins">
+						<i class="fas fa-user-clock"></i> Активные администраторы
+					</a>
+				</div>
+				<div class="col-md-6">
+					<a class="btn btn-outline-secondary btn-default" data-toggle="modal" data-target="#deleteExpiredAdminsModal">
+						<i class="fas fa-eraser"></i> Удалить всех истекших администраторов
+					</a>
+				</div>
+
+				<?php endif; ?>
+			</div>
+
+			<div class="table-responsive">
+
+				<style type="text/css">
+					.form-row > .form-group {
+						margin-bottom: 0;
+					}
+				</style>
+
+				<div class="modal fade" id="addModal" tabindex="-1" role="dialog" aria-labelledby="addModalLabel" aria-hidden="true">
+					<div class="modal-dialog modal-lg" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Добавить администратора</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<form id="addAdmin" action="" method="post" class="bfp-butt">
+									<h5 class="text-right">Данные для SourceBans WEB</h5>
+									<div class="form-row">
+										<div class="form-group col-md-6">
+											<label for="addAdminLogin">Логин:</label>
+											<input type="text" class="form-control" name="addAdminLogin" id="addAdminLogin" <?php if(isset($_POST['addAdminLogin']) && !empty($_POST['addAdminLogin'])) echo 'value="'. $_POST['addAdminLogin'] .'"'; ?> required>
+										</div>
+										<div class="form-group col-md-6">
+											<label for="addAdminEmail">E-Mail:</label>
+											<input type="email" class="form-control" name="addAdminEmail" id="addAdminEmail" <?php if(isset($_POST['addAdminEmail']) && !empty($_POST['addAdminEmail'])) echo 'value="'. $_POST['addAdminEmail'] .'"'; ?> required>
+										</div>
+										<div class="form-group col-md-6">
+											<label for="addAdminPass">Пароль:</label>
+											<input type="text" class="form-control" name="addAdminPass" id="addAdminPass" <?php if(isset($_POST['addAdminPass']) && !empty($_POST['addAdminPass'])) echo 'value="'. $_POST['addAdminPass'] .'"'; ?> required>
+										</div>
+										<div class="form-group col-md-6">
+											<label for="addAdminDiscord">Discrod:</label>
+											<input type="text" class="form-control" name="addAdminDiscord" id="addAdminDiscord" <?php if(isset($_POST['addAdminDiscord']) && !empty($_POST['addAdminDiscord'])) echo 'value="'. $_POST['addAdminDiscord'] .'"'; ?> required>
+										</div>
+										<div class="form-group col-md-6">
+											<label for="addAdminVK">VK:</label>
+											<input type="text" class="form-control" name="addAdminVK" id="addAdminVK" placeholder="Опционально" <?php if(isset($_POST['addAdminVK']) && !empty($_POST['addAdminVK'])) echo 'value="'. $_POST['addAdminVK'] .'"'; ?>>
+										</div>
+										<div class="form-group col-md-6">
+											<label for="addAdminComment">Комментарий:</label>
+											<input type="text" class="form-control" name="addAdminComment" id="addAdminComment" placeholder="Опционально (в админ-лите подхватит название группы)" <?php if(isset($_POST['addAdminComment']) && !empty($_POST['addAdminComment'])) echo 'value="'. $_POST['addAdminComment'] .'"'; ?>>
+										</div>
+									</div>
+
+									<h5 class="text-right">Данные для серверного плагина</h5>
+									<div class="form-row">
+										<div class="form-group col-md-6">
+											<label for="addAdminSteamID">Любой вид SteamID или ссылка на профиль Steam:</label>
+											<input type="text" class="form-control" name="addAdminSteamID" id="addAdminSteamID" placeholder="STEAM_1:1:390... / 7656119803..." <?php if(isset($_POST['addAdminSteamID']) && !empty($_POST['addAdminSteamID'])) echo 'value="'. $_POST['addAdminSteamID'] .'"'; ?> required>
+										</div>
+										<div class="form-group col-md-6">
+											<label for="addAdminServPass">Серверный пароль:</label>
+											<input type="text" class="form-control" name="addAdminServPass" id="addAdminServPass" placeholder="Оставьте пустым, если не нужен" <?php if(isset($_POST['addAdminServPass']) && !empty($_POST['addAdminServPass'])) echo 'value="'. $_POST['addAdminServPass'] .'"'; ?>>
+										</div>
+										<div class="form-group col-md-12">
+											<label for="addAdminExpires">Длительность ( Перевод дней в <a href="#" class="date-converter" data-coef="86400">сек.</a> | <a href="#" class="date-converter" data-coef="1440">мин.</a> 0 - Навсегда):</label>
+											<input type="number" class="form-control" name="addAdminExpires" id="addAdminExpires" min="0" <?php echo (isset($_POST['addAdminExpires']) && !empty($_POST['addAdminExpires']) ? 'value="'. $_POST['addAdminExpires'] .'"' : 'value="0"'); ?> required>
+										</div>
+
+										<div class="form-group col-md-12">
+											<label for="addAdminServers">Выберите сервер:</label>
+											<select multiple class="form-control dark-sroll servers-name" name="addAdminServers[]" id="addAdminServers" style="overflow: auto; background: unset; height: 150px;">
+												<?php
+													if ($data['Servers']) {
+														foreach ($data['Servers'] as $key => $server) {
+															echo '<option value="'. $key .'">'. $server['ip'] .':'. $server['port'] .'</option>';
+														}
+													}
+												?>
+											</select>
+										</div>
+										<div class="form-group col-md-12">
+											<label for="addAdminGroup">Выберите группу доступа:</label>
+											<select class="form-control dark-sroll toggle-owner"name="addAdminGroup" id="addAdminGroup">
+												<option value="-1">- Нет группы -</option>
+												<?php
+													if ($data['ServerGroups']) {
+														foreach ($data['ServerGroups'] as $key => $group) {
+															echo '<option value="'. $key .'">'. $group['name'] .'</option>';
+														}
+													}
+												?>
+											</select>
+										</div>
+									</div>
+
+									<h5 class="text-right">Индивидуальные настройки</h5>
+									<div class="form-row">
+										<div class="form-group col-md-12">
+											<label for="addAdminImmunity">Персональный иммунитет (0 - 100):</label>
+											<input type="number" class="form-control" name="addAdminImmunity" id="addAdminImmunity" min="0" max="100" <?php echo (isset($_POST['addAdminImmunity']) && !empty($_POST['addAdminImmunity']) ? 'value="'. $_POST['addAdminImmunity'] .'"' : 'value="0"'); ?>>
+										</div>
+										<div class="form-group col-md-12">
+											<label for="addAdminFlags">Персональные флаги:</label>
+											<select multiple class="form-control dark-sroll" name="addAdminFlags[]" id="addAdminFlags" style="overflow: auto; background: unset; height: 300px;">
+												<?php
+													foreach ($data['Flags'] as $key => $flag) {
+														echo '<option value="'. $key .'">'. $key .' ( '. $flag['name'] .' ) - '. $flag['desc'] .'</option>';
+													}
+												?>
+											</select>
+										</div>
+									</div>
+
+									<input type="submit" name="addAdminSubmit" id="addAdminSubmit" value="Добавить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
+					<div class="modal-dialog modal-lg" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Редактирование администратора</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<form id="editAdmin" action="" method="post" class="bfp-butt">
+									<input type="hidden" class="form-control" name="editAdminID" id="editAdminID">
+									<input type="hidden" class="form-control" name="editAdminOldExpires" id="editAdminOldExpires">
+
+									<h5 class="text-right">Данные для SourceBans WEB</h5>
+									<div class="form-row">
+										<div class="form-group col-md-6">
+											<label for="editAdminLogin">Логин:</label>
+											<input type="text" class="form-control" name="editAdminLogin" id="editAdminLogin" required>
+										</div>
+										<div class="form-group col-md-6">
+											<label for="editAdminEmail">E-Mail:</label>
+											<input type="email" class="form-control" name="editAdminEmail" id="editAdminEmail" required>
+										</div>
+										<div class="form-group col-md-6">
+											<label for="editAdminPass">Пароль:</label>
+											<input type="text" class="form-control" name="editAdminPass" id="editAdminPass" placeholder="Оставьте пустым, чтобы не изменять">
+										</div>
+										<div class="form-group col-md-6">
+											<label for="editAdminDiscord">Discrod:</label>
+											<input type="text" class="form-control" name="editAdminDiscord" id="editAdminDiscord">
+										</div>
+										<div class="form-group col-md-6">
+											<label for="editAdminVK">VK:</label>
+											<input type="text" class="form-control" name="editAdminVK" id="editAdminVK">
+										</div>
+										<div class="form-group col-md-6">
+											<label for="editAdminComment">Комментарий:</label>
+											<input type="text" class="form-control" name="editAdminComment" id="editAdminComment">
+										</div>
+									</div>
+
+									<h5 class="text-right">Данные для серверного плагина</h5>
+									<div class="form-row">
+										<div class="form-group col-md-6">
+											<label for="editAdminSteamID">Любой вид SteamID или ссылка на профиль Steam:</label>
+											<input type="text" class="form-control" name="editAdminSteamID" id="editAdminSteamID" placeholder="STEAM_1:1:390... / 7656119803..." required>
+										</div>
+										<div class="form-group col-md-6">
+											<label for="editAdminServPass">Серверный пароль:</label>
+											<input type="text" class="form-control" name="editAdminServPass" id="editAdminServPass" placeholder="Оставьте пустым, если не нужен">
+										</div>
+										<div class="form-group col-md-12">
+											<label for="editAdminExpires">Длительность ( Перевод дней в <a href="#" class="date-converter" data-coef="86400">сек.</a> | <a href="#" class="date-converter" data-coef="1440">мин.</a> 0 - Навсегда):</label>
+											<input type="number" class="form-control" name="editAdminExpires" id="editAdminExpires" min="0" required>
+										</div>
+									</div>
+
+									<h5 class="text-right">Индивидуальные настройки</h5>
+									<div class="form-row">
+										<div class="form-group col-md-12">
+											<label for="editAdminImmunity">Персональный иммунитет (0 - 100):</label>
+											<input type="number" class="form-control" name="editAdminImmunity" id="editAdminImmunity" min="0" max="100">
+										</div>
+										<div class="form-group col-md-12">
+											<label for="editAdminFlags">Персональные флаги:</label>
+											<select multiple class="form-control dark-sroll" name="editAdminFlags[]" id="editAdminFlags" style="overflow: auto; background: unset; height: 300px;">
+												<?php
+													foreach ($data['Flags'] as $key => $flag) {
+														echo '<option value="'. $key .'">'. $key .' ( '. $flag['name'] .' ) - '. $flag['desc'] .'</option>';
+													}
+												?>
+											</select>
+										</div>
+									</div>
+
+									<input type="submit" name="editAdminSubmit" id="editAdminSubmit" value="Изменить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="serverModal" tabindex="-1" role="dialog" aria-labelledby="serverModalLabel" aria-hidden="true">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Редактирование доступа к серверам</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<form id="serverAdmin" action="" method="post" class="bfp-butt">
+									<input type="hidden" class="form-control" name="serverAdminID" id="serverAdminID">
+
+									<label for="serverAdminServers">Выберите сервер:</label>
+									<select multiple class="form-control dark-sroll servers-name" name="serverAdminServers[]" id="serverAdminServers" style="overflow: auto; background: unset; height: 200px;">
+										<?php
+											if ($data['Servers']) {
+												foreach ($data['Servers'] as $key => $server) {
+													echo '<option value="'. $key .'">'. $server['ip'] .':'. $server['port'] .'</option>';
+												}
+											}
+										?>
+									</select>
+
+									<div class="text-center">
+										<input name="serverAdminUpdateToServer" id="serverAdminUpdateToServer" type="checkbox" class="checkbox-template">
+										<label for="serverAdminUpdateToServer">Обновить данные на серверах?</label>
+									</div>
+
+									<input type="submit" name="serverAdminSubmit" id="serverAdminSubmit" value="Изменить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="groupModal" tabindex="-1" role="dialog" aria-labelledby="groupModalLabel" aria-hidden="true">
+					<div class="modal-dialog" role="document">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Редактирование группы доступа</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<form id="groupAdmin" action="" method="post" class="bfp-butt">
+									<input type="hidden" class="form-control" name="groupAdminID" id="groupAdminID">
+
+									<label for="groupAdminGroup">Выберите группу доступа:</label>
+									<select class="form-control dark-sroll toggle-owner"name="groupAdminGroup" id="groupAdminGroup">
+										<option value="-1">- Нет группы -</option>
+										<?php
+											if ($data['ServerGroups']) {
+												foreach ($data['ServerGroups'] as $key => $group) {
+													echo '<option value="'. $key .'">'. $group['name'] .'</option>';
+												}
+											}
+										?>
+									</select>
+
+									<div class="text-center">
+										<input name="groupAdminUpdateToServer" id="groupAdminUpdateToServer" type="checkbox" class="checkbox-template">
+										<label for="groupAdminUpdateToServer">Обновить данные на серверах?</label>
+									</div>
+
+									<input type="submit" name="groupAdminSubmit" id="groupAdminSubmit" value="Изменить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="deleteAdminModal" tabindex="-1" role="dialog" aria-labelledby="deleteAdminModalLabel" aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Удаление администратора</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body" id="deleteAdminText">
+
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+
+								<form id="deleteAdmin" action="" method="post">
+									<input type="hidden" class="form-control" name="deleteAdminID" id="deleteAdminID">
+									<input type="submit" name="deleteAdminSubmit" id="deleteAdminSubmit" value="Удалить" class="btn btn-primary">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="modal fade" id="deleteExpiredAdminsModal" tabindex="-1" role="dialog" aria-labelledby="deleteExpiredAdminsModalLabel" aria-hidden="true">
+					<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+								<strong class="modal-title">Удаление истекших администраторов</strong>
+								<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+									<span aria-hidden="true">×</span>
+								</button>
+							</div>
+							<div class="modal-body">
+								<span>Вы уверены, что хотите удалить всех истекших администраторов?</span>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+
+								<form id="deleteExpiredAdmins" action="" method="post">
+									<input type="submit" name="deleteExpiredAdminsSubmit" id="deleteExpiredAdminsSubmit" value="Удалить" class="btn btn-primary">
+								</form>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<script type="text/javascript">
+					document.addEventListener("DOMContentLoaded", function(event) { 
+						$(document).ready(function() {
+							var lastSelectID = -1;
+							$('table tr').click(function() {
+								var thisObj = $(this);
+								var id = thisObj.data('id');
+								var login = thisObj.data('login');
+								if (lastSelectID != id) {
+									// Edit form
+									$('#editAdminID').val(id);
+									$('#editAdminOldExpires').val(thisObj.data('expired'));
+									$('#editAdminLogin').val(login);
+									$('#editAdminEmail').val(thisObj.data('email'));
+									$('#editAdminDiscord').val(thisObj.data('discord'));
+									$('#editAdminVK').val(thisObj.data('vk'));
+									$('#editAdminComment').val(thisObj.data('comment'));
+
+									$('#editAdminSteamID').val(thisObj.data('steamid'));
+									$('#editAdminServPass').val(thisObj.data('pass'));
+									$('#editAdminExpires').val(thisObj.data('expired'));
+
+									$('#editAdminImmunity').val(thisObj.data('immunity'));
+									$('#editAdminFlags option').prop('selected', false);
+									let flags = thisObj.data('flags');
+									for (var i = 0; i < flags.length; i++) {
+										$('#editAdminFlags option[value="' + flags[i] + '"]').prop('selected', true);
+									}
+
+									//Edit servers
+									$('#serverAdminID').val(id);
+									$('#serverAdminServers option').prop('selected', false);
+									let servers = (thisObj.data('servers') + '').split('|');
+									for (var i = 0; i < servers.length; i++) {
+										$('#serverAdminServers option[value="' + servers[i] + '"]').prop('selected', true);
+									}
+
+									//Edit group
+									$('#groupAdminID').val(id);
+									$('#groupAdminGroup').val(thisObj.data('group'));
+
+									// Delete form
+									$('#deleteAdminID').val(id);
+									var textCont = $('#deleteAdminText');
+									textCont.children('span').remove();
+									textCont.append('<span>Вы уверены, что хотите удалить администратора '+ login +' (#'+ id +')?</span>');
+
+									lastSelectID = id;
+								}
+							});
+
+							// convert
+							$('.daysToSec').click(function() {
+								datToAny($(this), 86400);
+							});
+
+							$('.daysToMin').click(function() {
+								datToAny($(this), 1440);
+							});
+
+							function datToAny(obj, coef) {
+								var input = obj.parent('label').next('input');
+								var value = input.val();
+								input.val(value * coef);
+							}
+						});
+					});
+				</script>
+
+				<table class="table table-main-border table-dark text-center">
+					<thead>
+						<tr>
+							<th style="width: 10%;"><i class="fas fa-fingerprint"></i> ID</th>
+							<th style="width: 2%;"><i class="fas fa-user"></i></th>
+							<th style="width: 23%; text-align: left;">Админ</th>
+							<th style="width: 5%;"><i class="fas fa-sort-numeric-down"></i> Иммунитет</th>
+							<th style="width: 15%;"><i class="fas fa-layer-group"></i> Группа</th>
+							<th style="width: 15%;"><i class="fab fa-discord"></i> Discrod</th>
+							<th style="width: 20%;"><i class="fas fa-stopwatch"></i> <?=$data['ViewExpires'] ? 'Истек' : 'Истекает';?></th>
+							<th style="width: 10%;"><i class="fas fa-directions"></i> Действие</th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php
+							if ($data['Admins']) {
+								foreach ($data['Admins'] as $admin) {
+									echo '<tr data-id="'. $admin['aid'] .'" 
+												data-login="'. $admin['user'] .'" 
+												data-email="'. $admin['email'] .'" 
+												data-discord="'. $admin['skype'] .'" 
+												data-vk="'. $admin['vk'] .'" 
+												data-comment="'. $admin['comment'] .'" 
+												data-steamid="'. $admin['authid'] .'" 
+												data-pass="'. $admin['srv_password'] .'" 
+												data-expired="'. $admin['expired'] .'" 
+												data-immunity="'. $admin['immunity'] .'" 
+												data-flags="'. $admin['srv_flags'] .'"
+												data-servers="'. $admin['srv_keys'] .'"
+												data-group="'. $admin['group'] .'">
+											<td>'. $admin['aid'] .'</td>
+											<td><img data-player="'. $admin['account_id'] .'" style="border-radius: 50%; width: 20px;"></td>
+											<td class="text-left"><a href="/player/'. $admin['account_id'] .'">'. $admin['user'] .'</a></td>
+											<td>'. $admin['group_immunity'] .'</td>
+											<td>'. ($admin['srv_group'] ? $admin['srv_group'] : 'Не установлена') .'</td>
+											<td>'. ($admin['skype'] ? $admin['skype'] : 'Не указан') .'</td>
+											<td>'. ($admin['expired'] ? date("d.m.Y H:i", $admin['expired']) : 'Навсегда') .'</td>
+											<td>
+												<a href="#" style="margin-right: 0.2em;" data-toggle="modal" data-target="#editModal">
+													<i class="fas fa-edit" data-toggle="tooltip" data-placement="top"  title="Редактировать данные админа"></i>
+												</a>
+
+												<a href="#" style="margin-right: 0.2em;" data-toggle="modal" data-target="#serverModal">
+													<i class="fas fa-server" data-toggle="tooltip" data-placement="top" title="Редактировать серверы"></i>
+												</a>
+
+												<a href="#" style="margin-right: 0.2em;" data-toggle="modal" data-target="#groupModal">
+													<i class="fas fa-layer-group" data-toggle="tooltip" data-placement="top" title="Редактировать группу"></i>
+												</a>
+
+												<a href="#" style="margin-right: 0.2em;" data-toggle="modal" data-target="#warnModal">
+													<i class="fas fa-bomb" data-toggle="tooltip" data-placement="top" title="Варны администратора"></i>
+												</a>
+
+												<a href="#" data-toggle="modal" data-target="#deleteAdminModal">
+													<i class="fas fa-trash" data-toggle="tooltip" data-placement="top" title="Удалить админа"></i>
+												</a>
+											</td>
+										</tr>';
+								}
+							}
+							else {
+								echo '<tr><td class="text-center" colspan="8">Нет администраторов</td></tr>';
+							}
+						?>
+					</tbody>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['Admins_Pagination']) { echo $data['Admins_Pagination']['View']; } ?>
+			</ul>
+		</div>
+
+	</div>
+</section>
+
+<section class="no-padding-top no-padding-bottom">
+	<div class="container-fluid">
+		<div class="row">
+
+			<div class="col-md-6 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-archive"></i></div>
+						<strong>Всего активных администраторов</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['ActiveAdminsCount']?></div>
+				</div>
+			</div>
+
+			<div class="col-md-6 col-lg-6">
+				<div class="statistic-block block d-flex">
+					<div class="title b-half">
+						<div class="icon"><i class="fas fa-archive"></i></div>
+						<strong>Всего истекших администраторов</strong>
+					</div>
+					<div class="number dashtext-3"><?=$data['ExpiredAdminsCount']?></div>
+				</div>
+			</div>
+
+		</div>
+	</div>
+</section>
+
+<!-- class="servers-name" -->
+<script src="/assets/js/servers_name.js"></script>
+<!-- data-player="account_id" -->
+<script src="/assets/js/players_avatar.js"></script>

@@ -1,0 +1,107 @@
+table {
+	border-spacing: 0;
+}
+#monitoring {
+	width: 100%;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+#monitoring .server-data td {
+	max-height: 65px;
+	padding: .6em 0.4em;
+	cursor: pointer;
+	vertical-align: top;
+}
+#monitoring .server-data,
+#monitoring .server-data-add {
+	display: none;
+}
+#monitoring .data {
+	width: 100%;
+	/*background: #2f3238;*/
+}
+#monitoring .data tr {
+	border: 0;
+}
+#monitoring .data tr th {
+	width: 50%;
+	border: unset;
+}
+#monitoring .data img {
+	/*max-width: 340px;*/
+	width: 60%;
+	max-height: 60%;
+	-webkit-box-shadow: 1px 1px 12px 1px rgba(0,0,0,0.45);
+	-moz-box-shadow: 1px 1px 12px 1px rgba(0,0,0,0.45);
+	box-shadow: 1px 1px 12px 1px rgba(0,0,0,0.45);
+}
+#monitoring .map-sections {
+	padding: 2em;
+	vertical-align: middle;
+}
+#monitoring .map-sections h4 {
+	margin: 1em auto 0;
+}
+#monitoring .players-sections {
+	vertical-align: top;
+	overflow-y: auto;
+	display: inline-block;
+	width: 100% !important;
+	max-height: 320px;
+	height: auto;
+}
+#monitoring .players-data {
+	margin: 0;
+}
+#monitoring .players-data th {
+	background-color: #26292E;
+}
+#monitoring .players-data td {
+	padding: 0.50rem;
+}
+.monitoring_data_load td {
+	padding: 1em;
+}
+
+#monitoring .progress {
+	margin: 0;
+	height: 24px;
+	background: #26292e;
+	border-radius: unset;
+}
+#monitoring .progress-info {
+	width: 100%;
+	position: relative;
+	top: -1.5em;
+	margin-bottom: -1.5em;
+	text-align: center;
+	color: #fff;
+	text-shadow: 0px 0px 1px rgba(0,0,0,0.8);
+}
+#monitoring_update, #monitoring_update_cache {
+	cursor: pointer;
+	float: right;
+	margin-right: .5em;
+}
+#monitoring_update.active, #monitoring_update_cache.active {
+	opacity: 0.3;
+	cursor: progress;
+}
+
+#monitoring span.status {
+	padding: .35em;
+	border-radius: 2px;
+	color: #fff;
+	font-size: .65em;
+}
+
+.total-container {
+	color: #c6c6c6;
+	padding: .6em 0.4em .85em;
+}
+
+#monitoring .fab {
+	margin-left: -2px;
+	margin-right: 5px;
+}

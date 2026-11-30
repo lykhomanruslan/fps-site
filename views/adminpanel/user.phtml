@@ -1,0 +1,468 @@
+<section>
+	<div class="container-fluid">
+		<ul class="breadcrumb">
+			<li class="breadcrumb-item"><a href="/">Главная</a></li>
+			<li class="breadcrumb-item"><a href="/adminpanel">Админ-панель</a></li>
+			<li class="breadcrumb-item"><?=$title;?></li>
+		</ul>
+	</div>
+</section>
+
+<section>
+  <div class="container-fluid">
+	<div class="row">
+	  <div class="col-lg-4">
+
+		<div class="card card-profile">
+		  <div style="background-image: url('/assets/images/slides/slide_1.jpg');" class="card-header"></div>
+		  <div class="card-body text-center">
+			<img src="<?=($data['FindUser'] ? $data['FindUser']['avatar'] : $data['SteamData']['avatarfull'])?>" alt="<?=$data['Nickname'];?> avatar" class="card-profile-img">
+			<h4 data-toggle="tooltip" data-placement="top" class="mb-3 text-gray-light <?=($data['FindUser'] && $data['FindUser']['online'] ?  'player-online' : '');?>" 
+				title="<?=($data['FindUser'] ? ( $data['FindUser']['online'] ? 'Онлайн' : 'Офлайн' ) : 'Не зарегистрирован на сайте');?>"
+				><?=$data['Nickname'];?></h4>
+
+			<p class="mb-4"><i class="fab fa-steam-symbol"></i> Steam статус: <b><?=$data['SteamData']['personastate']?></b></p>
+			<?php if ($data['FindUser'] && $data['FindUser']['account_id'] != ROOT_ACCOUNT_ID): ?>
+				<p class="mb-4"><i class="fas fa-user-lock"></i> WEB-блок: <b><?=$data['AccountState'][$data['FindUser']['account_state']];?></b></p>
+			<?php else: ?>
+				<p class="mb-4"><i class="fas fa-user-minus"></i> <b>Не зарегистрирован на сайте</b></p>
+			<?php endif; ?>
+		  </div>
+		</div>
+
+		<div class="card">
+			<div class="row head-button-bar">
+				<div class="col-md-12">
+					<a class="btn btn-default" href="/player/<?=$data['SteamData']['accountid'];?>/?v=stats">
+						<i class="fas fa-crosshairs"></i> Статисика
+					</a>
+				</div>
+				<div class="col-md-12">
+					<a class="btn btn-default" href="/player/<?=$data['SteamData']['accountid'];?>/?v=blocks">
+						<i class="fas fa-user-lock"></i> Блокировки
+					</a>
+				</div>
+				<div class="col-md-12">
+					<a class="btn btn-default" href="https://steamcommunity.com/profiles/<?=$data['SteamData']['steamid64'];?>" target="_blank">
+						<i class="fab fa-steam"></i> Профиль Steam
+					</a>
+				</div>
+
+				<?php if ($data['FindUser'] && $data['UserData']): ?>
+					<?php if ($data['UserData']['Flags']['ban'] || $data['UserData']['Flags']['mute'] || $data['UserData']['Flags']['full']): ?>
+						<div class="col-md-12">
+							<hr />
+						</div>
+					<?php endif; ?>
+					<?php if ($data['UserData']['Flags']['ban'] || $data['UserData']['Flags']['mute']): ?>
+						<div class="col-md-12">
+							<a class="btn btn-default" href="/adminpanel/blocks?action=add-block&data=<?=$data['Data']?>" target="_blank">
+								<i class="fas fa-user-lock"></i> Выдать игровую блокировку
+							</a>
+						</div>
+					<?php endif; ?>
+					<?php if ($data['UserData']['Flags']['full']): ?>
+						<div class="col-md-12">
+							<hr />
+						</div>
+						<div class="col-md-12">
+							<a class="btn btn-default" href="/adminpanel/balance?account_id=<?=$data['SteamData']['accountid'];?>">
+								<i class="fas fa-donate"></i> Пополнить баланс
+							</a>
+						</div>
+						<div class="col-md-12">
+							<a class="btn btn-default" href="/adminpanel/balance?search=<?=$data['SteamData']['accountid'];?>">
+								<i class="fas fa-history"></i> История транзакций
+							</a>
+						</div>
+
+						<?php if ($data['FindUser']['account_id'] != ROOT_ACCOUNT_ID): ?>
+							<div class="col-md-12">
+								<hr />
+							</div>
+							<div class="col-md-12">
+								<div class="modal fade" id="changeAccountState" tabindex="-1" role="dialog" aria-labelledby="changeAccountStateLabel" aria-hidden="true">
+									<div class="modal-dialog">
+										<div class="modal-content">
+											<div class="modal-header">
+												<strong class="modal-title">Редактирование доступа к сайту</strong>
+												<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+													<span aria-hidden="true">×</span>
+												</button>
+											</div>
+											<div class="modal-body">
+												<form id="changeAccountState" action="" method="post" class="bfp-butt">
+													<label for="changeAccountStateSelect">Выберите блоировку (Блокировки наследуют предыдущие!):</label>
+													<select class="form-control dark-sroll servers-name" name="changeAccountStateSelect" id="changeAccountStateSelect">
+														<?php
+															foreach ($data['AccountState'] as $key => $value) {
+																echo '<option value="'. $key .'">'. $value .'</option>';
+															}
+														?>
+													</select>
+													<script type="text/javascript">
+														document.addEventListener("DOMContentLoaded", function(event) { 
+															$(document).ready(function() {
+																$('#changeAccountStateSelect').val('<?=$data['FindUser']['account_state'];?>');
+															});
+														});
+													</script>
+
+													<input type="submit" name="changeAccountStateSubmit" id="changeAccountStateSubmit" value="Изменить" class="btn btn-primary" style="margin: 0.5em 0 0.5em;">
+												</form>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<a class="btn btn-default" data-toggle="modal" data-target="#changeAccountState">
+									<i class="fas fa-user-lock"></i> Статус аккаунта
+								</a>
+							</div>
+							<div class="col-md-12">
+								<div class="modal fade" id="deleteUserModal" tabindex="-1" role="dialog" aria-labelledby="deleteUserModalLabel" aria-hidden="true">
+									<div class="modal-dialog">
+										<div class="modal-content">
+											<div class="modal-header">
+												<strong class="modal-title">Удаление пользователя</strong>
+												<button type="button" data-dismiss="modal" aria-label="Close" class="close">
+													<span aria-hidden="true">×</span>
+												</button>
+											</div>
+											<div class="modal-body" id="deleteAdminText">
+												<span>Вы уверены, что хотите удалить пользователя <?=$data['FindUser']['nickname']?>?</span>
+											</div>
+											<div class="modal-footer">
+												<button type="button" class="btn btn-secondary" data-dismiss="modal">Отмена</button>
+
+												<form id="deleteUser" action="" method="post">
+													<input type="submit" name="deleteUserSubmit" id="deleteUserSubmit" value="Удалить" class="btn btn-primary">
+												</form>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<a class="btn btn-default" data-toggle="modal" data-target="#deleteUserModal">
+									<i class="fas fa-user-slash"></i> Удаления аккаунта
+								</a>
+							</div>
+						<?php endif; ?>
+
+					<?php endif; ?>
+				<?php endif; ?>
+			</div>
+		</div>
+
+		<script type="text/javascript">
+			document.addEventListener("DOMContentLoaded", function(event) { 
+				$(document).ready(function() {
+					let blockShow = false;
+					let blockprofile = $('.col-lg-4');
+					blockprofile.css('height', 'fit-content');
+
+					$(document).scroll(function() {
+						wn = $(window);
+						el = $('.col-lg-4');
+
+						var wt = wn.scrollTop();
+						var wh = wn.height();
+						var et = el.offset().top;
+						var eh = el.outerHeight();
+
+						if (wt + wh >= et && wt + wh - eh * 2 <= et + (wh - eh)){
+							if (!blockShow) {
+								el.show();
+							}
+							blockShow = true;
+						} else {
+							if (blockShow) {
+								el.hide();
+							}
+							blockShow = false;
+						}
+					});
+				});
+			});
+		</script>
+
+	  </div>
+	  <div class="col">
+
+	  	<div class="block card">
+
+			<div class="block-header">
+				<strong>Данные Steam</strong> <i class="fab fa-steam-symbol right-icon"></i>
+			</div>
+			<div class="table-responsive">
+				<table class="table alt table-border table-dark td-center">
+					<tbody>
+						<tr>
+							<th style="width: 50%;">Актуальный никнейм:</th>
+							<td style="width: 50%;"><?=$data['SteamData']['personaname'];?></td>
+						</tr>
+						<tr>
+							<th>AccountID:</th>
+							<td><?=$data['SteamData']['accountid'];?></td>
+						</tr>
+						<tr>
+							<th>SteamID64:</th>
+							<td><?=$data['SteamData']['steamid64'];?></td>
+						</tr>
+						<tr>
+							<th>SteamID2:</th>
+							<td><?=$data['SteamData']['steamid32'];?></td>
+						</tr>
+						<tr>
+							<th>SteamID3:</th>
+							<td><?=$data['SteamData']['steamid3'];?></td>
+						</tr>
+						<tr>
+							<th>Комьюнити бан:</th>
+							<td><?=($data['SteamData']['CommunityBanned'] ? 'Есть блокировка' : 'Нет блокировки');?></td>
+						</tr>
+						<tr>
+							<th>VAC-блокировки:</th>
+							<td><?=($data['SteamData']['VACBanned'] ? 'Количество блоикровок: <b>'. $data['SteamData']['NumberOfVACBans'] .'</b><br /> Дней с момента последнего запрета: <b>'. $data['SteamData']['DaysSinceLastBan'] .'</b>' : 'Нет блокировки');?></td>
+						</tr>
+						<tr>
+							<th>Игровые блокировки:</th>
+							<td><?=($data['SteamData']['NumberOfGameBans'] > 0 ? 'Количество блоикровок: '. $data['SteamData']['NumberOfGameBans'] : 'Нет блокировки');?></td>
+						</tr>
+						<tr>
+							<th>Trade блокировка:</th>
+							<td><?=($data['SteamData']['EconomyBan'] != 'none' ? $data['SteamData']['EconomyBan'] : 'Нет блокировки');?></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+
+		<div class="block card">
+
+			<div class="block-header">
+				<strong>Данные по сайту</strong> <i class="fas fa-info right-icon"></i>
+			</div>
+			<div class="table-responsive">
+				<table class="table alt table-border table-dark td-center">
+					<tbody>
+						<?php if ($data['FindUser']): ?>
+							<tr>
+								<th style="width: 50%;">Дата регистрации:</th>
+								<td style="width: 50%;">
+									<?=($data['FindUser']['reg_date'] ? date("d.m.Y H:i", $data['FindUser']['reg_date']) : 'Незарегистрированный');?> 
+									( <img src="/assets/images/flags/<?=$data['FindUser']['country_reg_ip'];?>.png" alt="<?=$data['FindUser']['country_reg_ip'];?>" style="width: 20px; margin-top: -3px;"> 
+									<?=$data['FindUser']['country_reg_ip'];?> )
+								</td>
+							</tr>
+							<tr>
+								<th>Дата последней авторизации:</th>
+								<td>
+									<?=($data['FindUser']['last_auth_date'] ? date("d.m.Y H:i", $data['FindUser']['last_auth_date']) : 'Никогда');?> 
+									( <img src="/assets/images/flags/<?=$data['FindUser']['country_last_auth_ip'];?>.png" alt="<?=$data['FindUser']['country_last_auth_ip'];?>" style="width: 20px; margin-top: -3px;"> 
+									<?=$data['FindUser']['country_last_auth_ip'];?> )
+								</td>
+							</tr>
+							<tr>
+								<th>Дата последнего посещения сайта:</th>
+								<td>
+									<?=($data['FindUser']['last_visit_date'] ? date("d.m.Y H:i", $data['FindUser']['last_visit_date']) : 'Никогда');?> 
+									( <img src="/assets/images/flags/<?=$data['FindUser']['country_last_visit_ip'];?>.png" alt="<?=$data['FindUser']['country_last_visit_ip'];?>" style="width: 20px; margin-top: -3px;"> 
+									<?=$data['FindUser']['country_last_visit_ip'];?> )
+								</td>
+							</tr>
+
+							<?php if ($data['UserData'] && $data['UserData']['Flags']['full']): ?>
+								<tr>
+									<th>IP при регистрации:</th>
+									<td><?=$data['FindUser']['reg_ip'];?></td>
+								</tr>
+								<tr>
+									<th>IP последней авторизации:</th>
+									<td><?=$data['FindUser']['last_auth_ip'];?></td>
+								</tr>
+								<tr>
+									<th>IP при последнем посищении:</th>
+									<td><?=$data['FindUser']['last_visit_ip'];?></td>
+								</tr>
+
+								<tr>
+									<th>E-mail:</th>
+									<td><?=$data['FindUser']['email'];?></td>
+								</tr>
+								<tr>
+									<th>Текущий баланс:</th>
+									<td><?=$data['FindUser']['balance'];?> <i class="fas fa-hryvnia"></i></td>
+								</tr>
+								<tr>
+									<th>Сумма всех пополнений:</th>
+									<td><?=$data['FindUser']['max_balance'];?> <i class="fas fa-hryvnia"></i></td>
+								</tr>
+							<?php endif; ?>
+						<?php else: ?>
+							<tr>
+								<td colspan="2" class="text-center">Не зарегистрирован на сайте</td>
+							</tr>
+						<?php endif; ?>
+					</tbody>
+				</table>
+			</div>
+			
+		</div>
+
+		<div class="block card">
+
+			<div class="block-header">
+				<strong>Список возможных твинк аккаунтов</strong> <i class="fas fa-user-plus right-icon"></i>
+			</div>
+			<div class="table-responsive">
+				<table class="table table-main-border table-dark text-center">
+					<?php if ($data['СonnectHistory']): ?>
+						<thead>
+							<tr>
+								<th style="width: 25%;"><i class="fas fa-user"></i> Игрок</th>
+								<th style="width: 35%;"><i class="fas fa-server"></i> Последний сервер</th>
+								<th style="width: 20%;"><i class="far fa-calendar-alt"></i> Посл. подкл.</th>
+								<th style="width: 20%;"><i class="fas fa-stopwatch"></i> Общее наигр. время</th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php
+								if ($data['PlayerTvink']) {
+									foreach ($data['PlayerTvink'] as $user) {
+										echo '<tr>
+												<td><a href="/adminpanel/user/'. $user['account_id'] .'">'. $user['nickname'] .'</a></td>
+												<td>'. $user['server'] .'</td>
+												<td>'. ($user['date'] ? date("d.m.Y H:i", $user['date']) : 'Не посещял') .'</td>
+												<td>'. round($user['all_played_time'] / 3600, 2) .'</td>
+											</tr>';
+									}
+								}
+								else {
+									echo '<tr><td class="text-center" colspan="4">Нет возможных твинков</td></tr>';
+								}
+							?>
+						</tbody>
+					<?php else: ?>
+						<tbody>
+							<tr>
+								<td class="text-center">Система сбора данных о игроках не подключена</td>
+							</tr>
+						</tbody>
+					<?php endif; ?>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['СonnectHistory'] && $data['PlayerTvink_Pagination']) { echo $data['PlayerTvink_Pagination']['View']; } ?>
+			</ul>
+			
+		</div>
+
+		<div class="block card">
+
+			<div class="block-header">
+				<strong>Общее наигранное время</strong> <i class="fas fa-gamepad right-icon"></i>
+			</div>
+			<div class="table-responsive">
+				<table class="table table-main-border table-dark text-center">
+					<?php if ($data['СonnectHistory']): ?>
+						<thead>
+							<tr>
+								<th style="width: 50%;"><i class="fas fa-server"></i> Cервер</th>
+								<th style="width: 50%;"><i class="fas fa-stopwatch"></i> Общее наигранное время</th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php
+								if ($data['PlayerPlayedtime']) {
+									foreach ($data['PlayerPlayedtime'] as $user) {
+										echo '<tr>
+												<td>'. $user['server'] .'</a></td>
+												<td>'. round($user['all_played_time'] / 3600, 2) .' ч.</td>
+											</tr>';
+									}
+								}
+								else {
+									echo '<tr><td class="text-center" colspan="2">Нет данных об наигранном времени</td></tr>';
+								}
+							?>
+						</tbody>
+					<?php else: ?>
+						<tbody>
+							<tr>
+								<td class="text-center">Система сбора данных о игроках не подключена</td>
+							</tr>
+						</tbody>
+					<?php endif; ?>
+				</table>
+			</div>
+			
+		</div>
+
+		<div class="block card">
+
+			<div class="block-header">
+				<strong>Список поключений игрока</strong> <i class="fas fa-plug right-icon"></i>
+			</div>
+			<div class="table-responsive">
+				<table class="table table-main-border table-dark text-center">
+					<?php if ($data['СonnectHistory']): ?>
+						<thead>
+							<tr>
+								<th style="width: 20%;"><i class="fas fa-user"></i> Никнейм</th>
+								<th style="width: 20%;"><i class="fas fa-server"></i> Cервер</th>
+								<th style="width: 15%;"><i class="fas fa-globe-europe"></i> Страна</th>
+								<?php if ($data['UserData'] && $data['UserData']['Flags']['full']): ?>
+									<th style="width: 15%;"><i class="fas fa-network-wired"></i> IP-адрес</th>
+								<?php endif; ?>
+								<th style="width: 15%;"><i class="far fa-calendar-alt"></i> Подключение</th>
+								<th style="width: 15%;"><i class="fas fa-stopwatch"></i> Время сессии</th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php
+								if ($data['PlayerConnection']) {
+									foreach ($data['PlayerConnection'] as $user) {
+										echo '<tr>
+												<td><a href="/adminpanel/user/'. $user['account_id'] .'">'. $user['nickname'] .'</a></td>
+												<td>'. $user['server'] .'</td>
+												<td><img src="/assets/images/flags/'. $user['country'] .'.png" style="width: 20px; margin-top: -3px;"> '. $user['country'] .'</td>
+												'. ($data['UserData'] && $data['UserData']['Flags']['full'] ? '<td>'. $user['ip'] .'</td>' : '') .'
+												<td>'. date("d.m.Y H:i", $user['date']) .'</td>
+												<td>'. round($user['session_time'] / 3600, 2) .' ч.</td>
+											</tr>';
+									}
+								}
+								else {
+									echo '<tr><td class="text-center" colspan="6">Нет данных об подключениях</td></tr>';
+								}
+							?>
+						</tbody>
+					<?php else: ?>
+						<tbody>
+							<tr>
+								<td class="text-center">Система сбора данных о игроках не подключена</td>
+							</tr>
+						</tbody>
+					<?php endif; ?>
+				</table>
+			</div>
+
+			<ul class="pagination pagination-center">
+				<?php if ($data['СonnectHistory'] && $data['PlayerConnections_Pagination']) { echo $data['PlayerConnections_Pagination']['View']; } ?>
+			</ul>
+			
+		</div>
+
+	  </div>
+	</div>
+  </div>  
+</section>
+
+<style type="text/css">
+	.table td, .table th {
+		padding: 0.65rem;
+	}
+</style>
