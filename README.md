@@ -3,11 +3,13 @@
 </p>
 
 <h1 align="center">KEYLON SQUAD</h1>
-<p align="center"><strong>Counter-Strike 2 community portal</strong></p>
+<p align="center"><strong>Counter-Strike 2 community portal · Frontend demo</strong></p>
 <p align="center">Game servers · Player rankings · Community management</p>
 
 <p align="center">
-  <img src="assets/images/keysq_back.jpg" alt="Original KEYLON SQUAD website artwork" width="100%">
+  <img src="assets/images/slides/slide_1.jpg" alt="Homepage carousel artwork for server privileges" width="100%">
+  <img src="assets/images/slides/slide_2.jpg" alt="Homepage carousel artwork for ban appeals" width="100%">
+  <img src="assets/images/slides/slide_3.jpg" alt="Homepage carousel artwork for community feedback" width="100%">
 </p>
 
 KEYLON SQUAD built this portal around its Counter-Strike servers. Players could see who was online, find a Steam profile, follow their rank, and browse server privileges. The site also gave staff views for managing servers, players, and moderation.
@@ -21,8 +23,6 @@ KEYLON SQUAD built this portal around its Counter-Strike servers. Players could 
 | [VIP store](views/store.phtml) | A storefront for server privileges and a way for players to support their favorite servers. |
 | [Moderation](views/blocks.phtml) and [admin panel](views/adminpanel/) | Public block listings and staff views for players, servers, groups, VIPs, and logs. |
 
-## What survives in this backup
+## Frontend demo
 
-The repository preserves the original Russian-language PHP templates, custom artwork, stylesheets, scripts, and bundled frontend libraries such as Bootstrap, jQuery, and Chart.js.
-
-The original [entry point](index.php) requires an `app/` directory containing the router, controllers, models, and database layer. That directory is missing from this backup, so this snapshot cannot run on its own. Sensitive settings in [the configuration](config.php) are read from environment variables, and generated cache files are excluded.
+Explore the original Russian-language interface through its PHP templates, custom artwork, stylesheets, and scripts. The design uses Bootstrap, jQuery, and Chart.js for its layout, interactions, and player statistics.
