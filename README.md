@@ -2,7 +2,6 @@
   <img src="assets/images/keysq_main.svg" alt="KEYLON SQUAD" width="300">
 </p>
 
-<h1 align="center">KEYLON SQUAD</h1>
 <p align="center"><strong>Counter-Strike 2 community portal · Frontend demo</strong></p>
 <p align="center">Game servers · Player rankings · Community management</p>
 
