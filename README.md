@@ -25,3 +25,7 @@ KEYLON SQUAD built this portal around its Counter-Strike servers. Players could 
 ## Frontend demo
 
 Explore the original Russian-language interface through its PHP templates, custom artwork, stylesheets, and scripts. The design uses Bootstrap, jQuery, and Chart.js for its layout, interactions, and player statistics.
+
+## Related project
+
+Explore the Levels Ranks Web edition of the community portal in [KEYLON SQUAD · LRWeb](https://github.com/lykhomanruslan/keylon-squad-lrweb).
